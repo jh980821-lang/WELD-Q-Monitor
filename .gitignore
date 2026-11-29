@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# 원본 데이터(약 72MB, CC BY-NC 4.0)는 src/data_loader.py 가 자동 다운로드
+data/raw/*.csv
+data/processed/
+ai-workers.ps1
+.claude/settings.local.json

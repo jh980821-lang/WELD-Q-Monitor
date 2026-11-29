@@ -1,0 +1,133 @@
+"""검증 테스트:  python -m pytest -q
+
+1) 신호처리 함수가 손계산과 일치하는지
+2) 데이터 누출이 없는지 (차체 분리, 기준파형 LOO)
+3) 평가지표·공정 시뮬레이션 수식이 맞는지
+4) 저장된 모델이 재현 가능한 결과를 내는지
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src import config as C  # noqa: E402
+from src.data_loader import WeldData, effective_length, phase_bounds  # noqa: E402
+from src.features import SpotReference, static_features  # noqa: E402
+from src.inspection import ProcessParams, simulate  # noqa: E402
+from src.metrics import evaluate, threshold_for_recall  # noqa: E402
+
+HAS_DATA = (C.RAW_DIR / "labels.csv").exists()
+HAS_MODEL = (C.MODEL_DIR / "weldq_models.joblib").exists()
+
+
+def synthetic(n=6, L=300, seed=0):
+    """예열 50스텝 + 휴지 10스텝 + 본용접 240스텝의 가상 파형."""
+    rng = np.random.default_rng(seed)
+    V = np.zeros((n, 1000), np.float32)
+    I = np.zeros((n, 1000), np.float32)
+    F = np.zeros((n, 1000), np.float32)
+    V[:, :50], V[:, 60:L] = 0.4, 0.5 + 0.01 * rng.standard_normal((n, L - 60))
+    I[:, :50], I[:, 60:L] = 0.5, 0.7 + 0.01 * rng.standard_normal((n, L - 60))
+    F[:, :L] = 0.3
+    meta = pd.DataFrame({"car_body": np.arange(n) // 2, "spot": [1] * n, "fault": [0] * (n - 1) + [1],
+                         "length": L, "force_length": L, "force_missing": 0, "p1_end": 50, "p2_start": 60})
+    return WeldData(meta, {"voltage": V, "current": I, "force": F})
+
+
+def test_effective_length_and_phase():
+    d = synthetic()
+    assert (effective_length(d.signals["voltage"]) == 300).all()
+    assert phase_bounds(d.signals["voltage"][0], 300) == (50, 60)
+    assert phase_bounds(np.ones(100), 100) == (0, 0)  # 휴지 구간 없으면 단일 통전
+
+
+def test_static_features_values():
+    d = synthetic()
+    st = static_features(d)
+    seg = d.signals["current"][0][60:300]
+    assert st.loc[0, "i2_rms"] == pytest.approx(np.sqrt(np.mean(seg.astype(float) ** 2)), rel=1e-5)
+    assert st.loc[0, "p1_duration"] == 50 and st.loc[0, "p2_duration"] == 240
+    assert st.loc[0, "f_std"] == pytest.approx(0.0, abs=1e-7)
+
+
+def test_vi_corr_is_affine_invariant():
+    """정규화(양의 아핀 변환)를 해도 상관계수는 그대로 → 정규화 데이터에서도 물리적 의미 유지."""
+    d = synthetic()
+    c1 = static_features(d)["vi_corr"].to_numpy()
+    d.signals["voltage"] = np.where(d.signals["voltage"] != 0, d.signals["voltage"] * 1.7 + 0.1, 0)
+    c2 = static_features(d)["vi_corr"].to_numpy()
+    np.testing.assert_allclose(c1, c2, atol=1e-4)
+
+
+def test_spot_reference_leave_one_out():
+    """학습 샘플은 자기 자신을 뺀 기준파형과 비교해야 한다 (자기 자신 포함 시 편차가 과소평가)."""
+    d = synthetic()
+    ref = SpotReference().fit(d)
+    loo = ref.transform(d, is_train=True)["v_ref_rmse"]
+    no_loo = ref.transform(d, is_train=False)["v_ref_rmse"]
+    normal = d.meta.fault == 0
+    assert (loo[normal] > no_loo[normal]).all()
+    # 기준파형은 정상 샘플만으로 만들어진다
+    expected = d.signals["voltage"][normal.to_numpy()].astype(float).mean(0)
+    np.testing.assert_allclose(ref.reference("voltage", 1, 300), expected, rtol=1e-6)
+
+
+def test_evaluate_counts():
+    y = np.array([0, 0, 0, 1, 1])
+    s = np.array([.1, .6, .2, .9, .3])
+    e = evaluate(y, s, 0.5)
+    assert (e["tp"], e["fp"], e["fn"], e["tn"]) == (1, 1, 1, 2)
+    assert e["false_alarm_rate"] == pytest.approx(1 / 3)
+    assert e["miss_rate"] == pytest.approx(0.5)
+    assert threshold_for_recall(y, s, 1.0) == pytest.approx(0.3)
+
+
+def test_simulate_formula():
+    y = np.array([0] * 90 + [1] * 10)
+    s = np.r_[np.zeros(81), np.ones(9), np.ones(8), np.zeros(2)]  # FAR 0.1, recall 0.8
+    p = ProcessParams(ut_sec_per_weld=10, welds_per_body=100, takt_sec=50, fault_rate=0.05)
+    r = simulate(y, s, 0.5, p)
+    flag = 0.05 * 0.8 + 0.95 * 0.1
+    assert r["flag_rate"] == pytest.approx(flag)
+    assert r["inspectors_needed"] == pytest.approx(flag * 100 * 10 / 50)
+    assert r["escaped_per_1000_bodies"] == pytest.approx(1000 * 100 * 0.05 * 0.2)
+
+
+@pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음 (python -m src.data_loader 로 다운로드)")
+def test_dataset_facts_and_split():
+    from src.data_loader import build_dataset, load_raw
+    meta, sig = load_raw()
+    assert len(meta) == 1976 and meta.fault.sum() == 79
+    assert meta.car_body.nunique() == 28 and meta.spot.nunique() == 158
+    assert all(v.shape == (1976, 1000) for v in sig.values())
+    d = build_dataset()
+    dev_b = set(d.meta.loc[d.meta.split == "dev", "car_body"])
+    test_b = set(d.meta.loc[d.meta.split == "test", "car_body"])
+    assert dev_b.isdisjoint(test_b), "학습/평가에 같은 차체가 있으면 데이터 누출"
+    assert d.meta.fault.sum() == 79  # 중복 제거 시 불량 샘플은 잃지 않음
+
+
+@pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음")
+def test_cv_folds_have_disjoint_car_bodies():
+    from sklearn.model_selection import StratifiedGroupKFold
+    from src.data_loader import build_dataset
+    d = build_dataset()
+    dev = d.meta[d.meta.split == "dev"]
+    cv = StratifiedGroupKFold(C.N_CV_FOLDS, shuffle=True, random_state=C.SEED)
+    for tr, va in cv.split(dev, dev.fault, dev.car_body):
+        assert set(dev.car_body.iloc[tr]).isdisjoint(dev.car_body.iloc[va])
+        assert dev.fault.iloc[va].sum() > 0
+
+
+@pytest.mark.skipif(not (HAS_DATA and HAS_MODEL), reason="학습된 모델 없음 (python -m src.train)")
+def test_saved_model_reproduces_results():
+    from src.inference import WeldQEngine
+    eng = WeldQEngine()
+    pr = pd.read_csv(C.RESULT_DIR / "predictions.csv")
+    ref = pr[(pr.split == "test") & (pr.model == "RandomForest") & (pr.feature_set == "full")].set_index("row_id")
+    s = pd.Series(eng.scores("RandomForest"), index=eng.test.meta.row_id)
+    np.testing.assert_allclose(s.loc[ref.index].to_numpy(), ref.score.to_numpy(), atol=1e-9)

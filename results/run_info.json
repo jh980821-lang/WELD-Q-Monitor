@@ -1,0 +1,9 @@
+{
+  "n_dev": 1568,
+  "n_dev_fault": 55,
+  "n_test": 397,
+  "n_test_fault": 24,
+  "n_test_biased_spot_faults": 7,
+  "cv": "StratifiedGroupKFold(5) by car_body",
+  "seed": 42
+}

@@ -1,0 +1,155 @@
+"""원본 데이터 다운로드·로드·정제.
+
+원본 구조 (직접 확인한 사실):
+- labels.csv  : Car Body, Welding Spot, Date, Fault(1=불량)
+- voltage/current/force.csv : 앞 3열은 동일한 키, 이후 'X T-0' ~ 'X T-999' 1,000 스텝
+- 모든 시계열은 변수별로 [0,1] 정규화 + 1,000 스텝까지 zero-padding (README 명시)
+  → 물리 단위(V, kA, kN)가 아니므로 전압/전류 = 저항, V*I = 전력처럼 해석하면 안 된다.
+"""
+from __future__ import annotations
+
+import urllib.request
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from . import config as C
+
+
+def download_raw(force: bool = False) -> None:
+    """GitHub 원본 CSV를 data/raw 에 내려받는다 (이미 있으면 생략)."""
+    C.RAW_DIR.mkdir(parents=True, exist_ok=True)
+    base = "https://raw.githubusercontent.com/smartdatapolito/resistance_spot_welding_dataset/main/"
+    for f in C.RAW_FILES:
+        dst = C.RAW_DIR / f
+        if dst.exists() and not force:
+            continue
+        print(f"downloading {f} ...")
+        urllib.request.urlretrieve(base + f, dst)
+
+
+@dataclass
+class WeldData:
+    meta: pd.DataFrame            # 한 행 = 용접 1점 (car_body, spot, date, fault, 길이 정보 등)
+    signals: dict[str, np.ndarray]  # 'voltage' / 'current' / 'force' -> (N, 1000)
+
+    @property
+    def y(self) -> np.ndarray:
+        return self.meta["fault"].to_numpy()
+
+    def subset(self, mask) -> "WeldData":
+        mask = np.asarray(mask)
+        return WeldData(self.meta[mask].reset_index(drop=True),
+                        {k: v[mask] for k, v in self.signals.items()})
+
+
+def effective_length(x: np.ndarray) -> np.ndarray:
+    """zero-padding 을 제외한 실제 신호 길이 = 마지막 0이 아닌 값의 위치 + 1."""
+    nz = x != 0
+    return np.where(nz.any(1), x.shape[1] - np.argmax(nz[:, ::-1], axis=1), 0)
+
+
+def phase_bounds(v: np.ndarray, length: int) -> tuple[int, int]:
+    """전압 파형에서 '예열(1단계) / 휴지 / 본 용접(2단계)' 경계를 찾는다.
+
+    반환: (p1_end, p2_start). 1단계 = [0, p1_end), 2단계 = [p2_start, length).
+    휴지 구간(0 값)이 없으면 단일 통전으로 보고 (0, 0) 을 반환한다.
+    """
+    seg = v[:length]
+    zeros = np.where(seg == 0)[0]
+    if len(zeros) == 0 or zeros[0] == 0:
+        return 0, 0
+    p1_end = int(zeros[0])
+    after = np.where(seg[p1_end:] != 0)[0]
+    if len(after) == 0:
+        return 0, 0
+    return p1_end, int(p1_end + after[0])
+
+
+def load_raw() -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
+    lab = pd.read_csv(C.RAW_DIR / "labels.csv")
+    sig = {}
+    for name in C.SIGNALS:
+        df = pd.read_csv(C.RAW_DIR / f"{name}.csv")
+        if not (df.iloc[:, :2].to_numpy() == lab.iloc[:, :2].to_numpy()).all():
+            raise ValueError(f"{name}.csv 의 키 순서가 labels.csv 와 다릅니다")
+        sig[name] = df.iloc[:, 3:].to_numpy(dtype=np.float32)
+    meta = lab.rename(columns={"Car Body": "car_body", "Welding Spot": "spot",
+                               "Date": "date", "Fault": "fault"})
+    meta["date"] = pd.to_datetime(meta["date"])
+    return meta, sig
+
+
+def build_dataset(drop_exact_duplicates: bool = True, use_cache: bool = True) -> WeldData:
+    """정제된 데이터셋을 만든다. 결과는 data/processed/clean.npz 에 캐시."""
+    cache = C.PROC_DIR / "clean.npz"
+    meta_cache = C.PROC_DIR / "clean_meta.csv"
+    if use_cache and cache.exists() and meta_cache.exists():
+        z = np.load(cache)
+        meta = pd.read_csv(meta_cache, parse_dates=["date"])
+        return WeldData(meta, {k: z[k] for k in C.SIGNALS})
+
+    meta, sig = load_raw()
+    meta["row_id"] = np.arange(len(meta))  # 원본 CSV 행 번호 (추적용)
+
+    # 1) 완전 중복(같은 차체·위치 + 세 신호가 모두 동일) 제거 → 평가 시 같은 샘플이 두 번 세어지는 것 방지
+    stacked = np.concatenate([sig[k] for k in C.SIGNALS], axis=1)
+    key = meta[["car_body", "spot"]].astype(str).agg("_".join, axis=1)
+    sig_hash = pd.util.hash_array(np.ascontiguousarray(stacked).view(np.uint8).reshape(len(meta), -1)
+                                  .sum(axis=1).astype(np.int64))  # 빠른 1차 필터
+    dup_mask = np.zeros(len(meta), dtype=bool)
+    if drop_exact_duplicates:
+        for _, idx in meta.groupby(key).groups.items():
+            idx = list(idx)
+            for i in range(1, len(idx)):
+                for j in range(i):
+                    if sig_hash[idx[i]] == sig_hash[idx[j]] and np.array_equal(stacked[idx[i]], stacked[idx[j]]):
+                        dup_mask[idx[i]] = True
+                        break
+    meta["exact_duplicate_removed"] = dup_mask.sum()
+
+    # 2) 길이·단계 정보
+    meta["length"] = effective_length(sig["voltage"])
+    meta["force_length"] = effective_length(sig["force"])
+    meta["force_missing"] = (sig["force"].max(axis=1) == 0).astype(int)
+    bounds = [phase_bounds(v, L) for v, L in zip(sig["voltage"], meta["length"])]
+    meta["p1_end"] = [b[0] for b in bounds]
+    meta["p2_start"] = [b[1] for b in bounds]
+
+    keep = ~dup_mask
+    meta = meta[keep].reset_index(drop=True)
+    sig = {k: v[keep] for k, v in sig.items()}
+    meta["split"] = np.where(meta["date"] >= pd.Timestamp(C.TEST_START_DATE), "test", "dev")
+
+    np.savez_compressed(cache, **sig)
+    meta.to_csv(meta_cache, index=False)
+    return WeldData(meta, sig)
+
+
+def data_quality_report(meta_raw: pd.DataFrame, sig_raw: dict[str, np.ndarray]) -> dict:
+    """결측·이상 여부 점검 결과를 dict 로 반환 (EDA 스크립트에서 사용)."""
+    rep = {"n_rows": len(meta_raw)}
+    for k, x in sig_raw.items():
+        rep[f"{k}_nan"] = int(np.isnan(x).sum())
+        rep[f"{k}_min"] = float(x.min())
+        rep[f"{k}_max"] = float(x.max())
+        rep[f"{k}_all_zero_rows"] = int((x.max(axis=1) == 0).sum())
+    rep["duplicate_keys"] = int(meta_raw.duplicated(subset=["car_body", "spot"]).sum())
+    rep["n_car_bodies"] = int(meta_raw["car_body"].nunique())
+    rep["n_spots"] = int(meta_raw["spot"].nunique())
+    rep["n_fault"] = int(meta_raw["fault"].sum())
+    rep["n_normal"] = int((meta_raw["fault"] == 0).sum())
+    rep["date_min"] = str(meta_raw["date"].min().date())
+    rep["date_max"] = str(meta_raw["date"].max().date())
+    return rep
+
+
+if __name__ == "__main__":
+    download_raw()
+    d = build_dataset(use_cache=False)
+    m = d.meta
+    print(m.groupby("split")["fault"].agg(["count", "sum"]))
+    print("removed exact duplicates:", int(m["exact_duplicate_removed"].iloc[0]))
+    print("phase gap found:", (m["p2_start"] > 0).mean())
+    print(m[["p1_end", "p2_start", "length"]].describe())

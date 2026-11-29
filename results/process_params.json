@@ -1,0 +1,8 @@
+{
+  "ut_sec_per_weld": 15.0,
+  "welds_per_body": 130,
+  "takt_sec": 60.0,
+  "cost_ratio_fn_fp": 50.0,
+  "fault_rate": 0.04,
+  "note": "가상 시뮬레이션 조건 (실제 라인 값 아님)"
+}
