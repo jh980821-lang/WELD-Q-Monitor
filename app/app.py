@@ -22,6 +22,7 @@ from plotly.subplots import make_subplots
 from sklearn.metrics import precision_recall_curve
 
 from src import config as C
+from src.data_loader import RawDownloadError, RawIntegrityError
 from src.features import describe_feature
 from src.inference import WeldQEngine
 from src.inspection import ProcessParams, simulate, sweep
@@ -57,11 +58,16 @@ def load_csv(name: str) -> pd.DataFrame:
 
 
 # 앱 프로세스가 시작될 때 한 번(cache_resource) 원본 SHA256 을 검증한다. 위젯 조작 때마다 다시 읽지 않는다.
+# 원본 준비 실패 두 가지만 안내 화면으로 처리하고, 그 밖의 예외는 그대로 드러낸다.
 try:
     eng = get_engine()
-except ValueError as err:   # 원본 해시 불일치·다운로드 실패 → 판정 중단
+except RawIntegrityError as err:      # 원본 해시 불일치
     st.title("WELD-Q Monitor")
     st.error(f"원본 데이터 무결성 검증 실패로 판정을 중단합니다.\n\n{err}", icon="🛑")
+    st.stop()
+except RawDownloadError as err:       # 원본 없음 + 다운로드 실패 (오프라인 등)
+    st.title("WELD-Q Monitor")
+    st.error(f"원본 데이터를 내려받지 못해 판정을 중단합니다.\n\n대상 파일: {err.filename}\n\n{err}", icon="📡")
     st.stop()
 meta = eng.test.meta
 N = len(meta)

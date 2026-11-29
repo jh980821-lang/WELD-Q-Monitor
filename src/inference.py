@@ -13,8 +13,8 @@ from .train import get_static
 
 class WeldQEngine:
     def __init__(self):
+        self.data = build_dataset()   # 원본 준비·SHA256 검증을 가장 먼저 (실패하면 모델을 읽기 전에 중단)
         self.pack = joblib.load(C.MODEL_DIR / "weldq_models.joblib")
-        self.data = build_dataset()
         self.static = get_static(self.data)
         is_dev = (self.data.meta["split"] == "dev").to_numpy()
         self.dev = self.data.subset(is_dev)

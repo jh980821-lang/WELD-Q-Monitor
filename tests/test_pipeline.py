@@ -121,6 +121,29 @@ def test_download_raw_rejects_corrupted_file(tmp_path, monkeypatch):
         data_loader.download_raw()
 
 
+def test_download_failure_is_converted_only_at_network_boundary(tmp_path, monkeypatch):
+    """원본이 없을 때 URLError(모의)는 RawDownloadError(파일명·재시도 안내)로, 무관한 예외는 그대로 전파."""
+    import urllib.error
+    from src import data_loader
+    from src.data_loader import RawDownloadError, RawIntegrityError
+    monkeypatch.setattr(C, "RAW_DIR", tmp_path)
+
+    def offline(url, *a, **k):
+        raise urllib.error.URLError("모의 오프라인")
+    monkeypatch.setattr("urllib.request.urlretrieve", offline)
+    with pytest.raises(RawDownloadError) as ei:
+        data_loader.download_raw()
+    assert ei.value.filename == "labels.csv" and "재시도" in str(ei.value)
+    assert not isinstance(ei.value, RawIntegrityError)
+    assert not list(tmp_path.glob("*.part"))
+
+    def bug(url, *a, **k):
+        raise KeyError("unrelated")
+    monkeypatch.setattr("urllib.request.urlretrieve", bug)
+    with pytest.raises(KeyError):
+        data_loader.download_raw()
+
+
 @pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음")
 def test_raw_files_match_pinned_commit_and_split_has_no_shared_waveforms():
     from src.data_loader import build_dataset, cross_split_duplicates, download_raw, sha256_of

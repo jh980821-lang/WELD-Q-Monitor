@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import hashlib
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
@@ -16,6 +17,25 @@ import numpy as np
 import pandas as pd
 
 from . import config as C
+
+
+class RawDataError(Exception):
+    """원본 데이터 준비 실패의 공통 부모 (앱은 이 두 하위 예외만 안내 화면으로 처리)."""
+
+
+class RawIntegrityError(RawDataError, ValueError):
+    """원본 CSV 의 SHA256 이 고정 커밋 값과 다름 (손상·다른 버전)."""
+
+
+class RawDownloadError(RawDataError, RuntimeError):
+    """원본 CSV 가 없고 고정 커밋에서 내려받지 못함 (오프라인·URLError 등)."""
+
+    def __init__(self, filename: str, url: str, reason: str):
+        self.filename, self.url, self.reason = filename, url, reason
+        super().__init__(
+            f"{filename}: 원본 다운로드 실패 ({reason}).\n"
+            f"재시도 방법: 인터넷 연결을 확인한 뒤 앱(또는 `python -m src.data_loader`)을 다시 실행하세요. "
+            f"오프라인이라면 {url} 의 파일을 다른 PC에서 받아 {C.RAW_DIR} 에 같은 이름으로 넣으면 됩니다.")
 
 
 def sha256_of(path) -> str:
@@ -31,7 +51,8 @@ def download_raw(force: bool = False) -> dict[str, str]:
 
     - 로컬에 있으면 다운로드 없이 해시만 확인해 재사용
     - 없으면(또는 force) 고정 커밋(config.DATASET_COMMIT)의 raw URL 에서 받아 검증 후 저장
-    - 해시가 다르면 ValueError (다른 버전·손상된 파일로 실험하는 것을 막기 위함)
+    - 해시가 다르면 RawIntegrityError (다른 버전·손상된 파일로 실험하는 것을 막기 위함)
+    - 내려받지 못하면 RawDownloadError (네트워크 오류만 이 경계에서 변환, 그 밖의 예외는 그대로 전파)
     반환: {파일명: "reused" | "downloaded"}
     """
     C.RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -42,17 +63,22 @@ def download_raw(force: bool = False) -> dict[str, str]:
         if dst.exists() and not force:
             got = sha256_of(dst)
             if got != expected:
-                raise ValueError(f"{f}: SHA256 불일치 (로컬 {got[:12]}… / 기대 {expected[:12]}…). "
-                                 "파일을 지우고 다시 실행하면 고정 커밋에서 새로 받습니다.")
+                raise RawIntegrityError(f"{f}: SHA256 불일치 (로컬 {got[:12]}… / 기대 {expected[:12]}…). "
+                                        "파일을 지우고 다시 실행하면 고정 커밋에서 새로 받습니다.")
             status[f] = "reused"
             continue
         tmp = dst.with_suffix(dst.suffix + ".part")
+        url = C.RAW_BASE_URL + f
         print(f"downloading {f} (commit {C.DATASET_COMMIT[:7]}) ...")
-        urllib.request.urlretrieve(C.RAW_BASE_URL + f, tmp)
+        try:   # 다운로드 경계: 네트워크 계열 오류만 RawDownloadError 로 바꾼다
+            urllib.request.urlretrieve(url, tmp)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:   # HTTPError 는 URLError 의 하위
+            tmp.unlink(missing_ok=True)
+            raise RawDownloadError(f, url, getattr(e, "reason", None) or str(e)) from e
         got = sha256_of(tmp)
         if got != expected:
             tmp.unlink(missing_ok=True)
-            raise ValueError(f"{f}: 다운로드 파일 SHA256 불일치 ({got[:12]}…)")
+            raise RawIntegrityError(f"{f}: 다운로드 파일 SHA256 불일치 ({got[:12]}…)")
         tmp.replace(dst)
         status[f] = "downloaded"
     return status

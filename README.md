@@ -62,6 +62,7 @@
 첫 실행 때 원본 CSV(약 72MB)를 고정 커밋에서 자동으로 받아 SHA256을 검증하고 전처리 캐시를 만들므로 1~2분 걸립니다.
 두 번째부터는 다운로드 없이 전처리 캐시를 재사용하지만, **앱을 시작할 때마다 원본 CSV 4개의 SHA256을 다시 검증**합니다.
 원본이 손상되거나 바뀌었으면 캐시가 있어도 해당 파일명을 표시하고 판정을 중단합니다(슬라이더 조작 때는 다시 검사하지 않음).
+원본이 없는데 오프라인이라 내려받지 못하면, 대상 파일명과 재시도 방법(인터넷 연결 후 재실행 또는 수동으로 data/raw에 복사)을 안내하고 판정을 중단합니다.
 이미 실행 중이면 브라우저만 엽니다 (포트 8510).
 학습된 모델은 저장소에 포함되어 있어 ①~⑤를 실행하지 않아도 앱이 동작합니다.
 
@@ -72,7 +73,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m src.train            # ② 특징 추출·학습·검증 (약 3~5분)
 .\.venv\Scripts\python.exe -m src.inspection       # ③ 검사 기준별 공정 시뮬레이션
 .\.venv\Scripts\python.exe -m src.report_figures   # ④ 분석 그래프 생성
-.\.venv\Scripts\python.exe -m pytest -q tests      # ⑤ 검증 테스트 (16개)
+.\.venv\Scripts\python.exe -m pytest -q tests      # ⑤ 검증 테스트 (19개)
 .\.venv\Scripts\python.exe -m streamlit run app/app.py --server.port 8510   # ⑥ WELD-Q Monitor → http://localhost:8510
 ```
 (8510 포트를 쓰는 이유: 이 PC에서는 8501 포트를 다른 프로그램이 쓰고 있어 화면이 섞일 수 있음)
