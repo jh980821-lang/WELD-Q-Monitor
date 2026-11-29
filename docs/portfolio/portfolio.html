@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>WELD-Q Monitor 포트폴리오</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", "Noto Sans KR", sans-serif; color: #1f2733; font-size: 10.5pt; line-height: 1.5; }
+  .page { width: 297mm; height: 210mm; padding: 13mm 15mm 11mm; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .hdr { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1f3a5f; padding-bottom: 2.5mm; margin-bottom: 5mm; }
+  .hdr h2 { margin: 0; font-size: 17pt; color: #1f3a5f; }
+  .hdr .no { font-size: 9pt; color: #7a8594; }
+  .lead { font-size: 11.5pt; font-weight: 600; margin: 0 0 4mm; }
+  .foot { position: absolute; bottom: 6mm; left: 15mm; right: 15mm; font-size: 7.5pt; color: #8a94a3; display: flex; justify-content: space-between; }
+  .cols { display: grid; gap: 7mm; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c32 { grid-template-columns: 1.15fr 1fr; }
+  .c23 { grid-template-columns: 1fr 1.25fr; }
+  h3 { font-size: 11.5pt; color: #1f3a5f; margin: 0 0 2mm; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; margin-bottom: 3mm; }
+  th { background: #1f3a5f; color: #fff; font-weight: 600; padding: 1.4mm 2mm; text-align: left; }
+  td { border-bottom: 1px solid #dfe3e8; padding: 1.3mm 2mm; vertical-align: top; }
+  tr.hl td { background: #eaf2fb; font-weight: 700; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  td:first-child, th:first-child { white-space: nowrap; }
+  img { max-width: 100%; display: block; }
+  .cap { font-size: 8pt; color: #6b7685; margin-top: 1mm; }
+  .box { background: #f4f6f9; border-left: 3px solid #1f3a5f; padding: 2.5mm 3.5mm; margin-bottom: 3mm; }
+  .warn { background: #fff6e8; border-left: 3px solid #d9822b; padding: 2.5mm 3.5mm; margin-bottom: 3mm; font-size: 9.5pt; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 6mm 0; }
+  .kpi { border: 1px solid #d5dbe3; border-radius: 2mm; padding: 4mm; }
+  .kpi .v { font-size: 22pt; font-weight: 700; color: #1f3a5f; line-height: 1.1; }
+  .kpi .l { font-size: 9pt; color: #5b6676; margin-top: 1.5mm; }
+  .flow { display: flex; align-items: stretch; gap: 2mm; margin: 2mm 0 4mm; }
+  .flow div { flex: 1; background: #eef2f7; border-radius: 1.5mm; padding: 2.5mm; font-size: 8.8pt; }
+  .flow div b { display: block; color: #1f3a5f; font-size: 9.5pt; margin-bottom: .8mm; }
+  .flow span { align-self: center; color: #1f3a5f; font-weight: 700; }
+  .cover h1 { font-size: 30pt; margin: 14mm 0 2mm; color: #1f3a5f; letter-spacing: -.5px; }
+  .cover .sub { font-size: 14pt; color: #3a4656; margin-bottom: 6mm; }
+  .tag { display: inline-block; background: #eef2f7; color: #1f3a5f; border-radius: 1mm; padding: .8mm 2.5mm; font-size: 8.5pt; margin: 0 1.5mm 1.5mm 0; }
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="page cover">
+  <div class="hdr"><span class="no">생산기술 직무 포트폴리오 · Python/AI 프로젝트</span><span class="no">1 / 6</span></div>
+  <h1>WELD-Q Monitor</h1>
+  <div class="sub">전압·전류·가압력 파형 기반 자동차 저항 점용접 불량 선별과 초음파 재검사 기준 설계</div>
+  <p class="lead">실제 완성차 양산 데이터 1,976점으로 불량 선별 모델을 만들고, 판정 기준에 따라 재검사량·검사 인원·유출 불량이 어떻게 바뀌는지 계산해 검사 기준을 제안했습니다.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">0.50</div><div class="l">테스트 PR-AUC (랜덤포레스트)<br>무작위 판정 기준선 0.06</div></div>
+    <div class="kpi"><div class="v">24% → 83%</div><div class="l">용접점 24%만 재검사해서<br>불량 83% 검출 (제안 기준)</div></div>
+    <div class="kpi"><div class="v">3.4배</div><div class="l">같은 검사량의<br>무작위 샘플링 대비 효율</div></div>
+    <div class="kpi"><div class="v">10 / 10</div><div class="l">검증 테스트 통과<br>(수식·데이터 누출·재현성)</div></div>
+  </div>
+  <div class="cols c2">
+    <div>
+      <h3>한 줄 결론</h3>
+      <p>현재 데이터로 AI가 초음파 검사를 <b>대체할 수는 없지만</b>, 재검사 대상의 <b>우선순위를 정하는 도구</b>로는 검사 효율을 크게 높일 수 있습니다.</p>
+      <h3>나의 강점이 쓰인 곳</h3>
+      <p>전자공학 전공의 신호 분석 관점(구간 분리, 정규화 신호의 해석 한계, 센서 분해능 진단)과 시험절차서 작성 경험(검증 설계, 재현성)을 제조 품질 문제에 적용했습니다.</p>
+    </div>
+    <div>
+      <h3>기술 스택</h3>
+      <span class="tag">Python 3.12</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">openpyxl</span><span class="tag">pytest</span><span class="tag">Git</span>
+      <h3 style="margin-top:3mm">데이터 출처</h3>
+      <p style="font-size:9pt">Politecnico di Torino 공개 데이터셋 (CC BY-NC 4.0) · Ciravegna et al., <i>Electronics</i> 13(18), 3693, 2024. 코드는 논문 코드를 복제하지 않고 독립적으로 작성했습니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span>모든 수치는 재현 가능한 코드 실행 결과 (seed 42)</span><span>공정 조건 일부는 가상 시뮬레이션 값</span></div>
+</section>
+
+<!-- 2. 문제와 데이터 -->
+<section class="page">
+  <div class="hdr"><h2>문제 정의와 데이터 검증</h2><span class="no">2 / 6</span></div>
+  <p class="lead">점용접 불량은 4%로 드물고, 확인하려면 차체를 라인에서 빼서 초음파 검사(UT)를 해야 합니다. 로봇이 자동 기록하는 전기 신호로 검사할 용접점을 골라낼 수 있는지 확인했습니다.</p>
+  <div class="cols c32">
+    <div>
+      <h3>원본 데이터 직접 검증</h3>
+      <table>
+        <tr><th>항목</th><th>확인 결과</th><th>대응</th></tr>
+        <tr><td>규모</td><td>1,976점 (정상 1,897 / 불량 79), 차체 28, 위치 158</td><td>사전 정보와 일치</td></tr>
+        <tr><td>신호 스케일</td><td>변수별 [0,1] 정규화 + 1,000스텝 0 패딩</td><td>유효 구간만 계산, 물리량 환산 금지</td></tr>
+        <tr><td>중복</td><td>신호까지 동일한 11건</td><td>제거 → 1,965점</td></tr>
+        <tr><td>가압력 결측</td><td>284점(14%) 신호 전체 0</td><td>결측 플래그 + 대치</td></tr>
+        <tr><td>수집 기간</td><td>README와 달리 2022-06 ~ 2024-03</td><td>실제 날짜로 시간순 분할</td></tr>
+        <tr><td>메타데이터</td><td>논문이 쓴 날림 시간·전극 마모 없음</td><td>시계열만 사용</td></tr>
+      </table>
+      <div class="box"><b>함정 발견 — 신호 길이:</b> 불량 샘플이 평균 80스텝 길어 보였지만, 같은 용접 위치 안에서 길이 편차는 0이었습니다. 길이는 품질이 아니라 <b>위치별 용접 스케줄</b>입니다. 길이를 뺀 모델로도 검증해 성능 차이가 없음을 확인했습니다.</div>
+      <div class="box"><b>불량 편중:</b> 불량은 158개 위치 중 34곳에만 있고, spot 84(16점 중 13점), spot 73(19점 중 12점)에 몰려 있습니다.</div>
+    </div>
+    <div>
+      <img src="../../results/figures/fig04_waveform_same_spot.png" alt="같은 위치 정상·불량 파형">
+      <div class="cap">같은 용접 위치의 정상(파랑)·불량(빨강) 파형. 불량률 81%인 spot 84(왼쪽)는 두 파형이 거의 같아, 라벨이 신호보다 위치와 관련되어 있을 가능성을 보여 줍니다.</div>
+    </div>
+  </div>
+  <div class="foot"><span>WELD-Q Monitor</span><span>results/data_quality.json · fig03, fig04</span></div>
+</section>
+
+<!-- 3. 방법 -->
+<section class="page">
+  <div class="hdr"><h2>방법: 물리 기반 특징과 누출 없는 검증</h2><span class="no">3 / 6</span></div>
+  <div class="flow">
+    <div><b>① 구간 분리</b>0 패딩 제거, 예열·휴지·본 용접 자동 검출</div><span>›</span>
+    <div><b>② 특징 추출</b>RMS·Peak·기울기·변화량·V-I 상관·가압력 편차</div><span>›</span>
+    <div><b>③ 골든 파형 비교</b>위치별 정상 평균 파형 대비 편차 (LOO)</div><span>›</span>
+    <div><b>④ 모델 4종</b>기준값 / 로지스틱 / 랜덤포레스트 / XGBoost</div><span>›</span>
+    <div><b>⑤ 검증</b>차체 그룹 5-fold + 시간순 홀드아웃</div>
+  </div>
+  <div class="cols c2">
+    <div>
+      <h3>줄열 원리와 특징 설계</h3>
+      <p style="text-align:center;font-size:12pt;margin:1mm 0 2.5mm"><i>Q</i> = ∫ <i>I</i>(t)² · <i>R</i>(t) dt</p>
+      <ul>
+        <li><b>전류</b>는 열량에 제곱으로 기여 → 본 용접 RMS·Peak</li>
+        <li>정전류 제어에서 <b>전압 ≈ I·R(t)</b> → 동저항 변화를 담은 전압 추세·기울기·변화량</li>
+        <li><b>가압력</b>은 접촉저항을 결정 → 평균·편차·신호 누락</li>
+      </ul>
+      <div class="warn"><b>정규화 데이터의 한계를 지킨 방법:</b> x' = (x−a)/b에서 a, b를 모르므로 V'/I'는 저항이 아니고 V'·I'는 전력이 아닙니다. 대신 정규화해도 변하지 않는 특징(상관계수, 기울기 부호, 파형 모양)을 중심으로 쓰고, 이를 단위 테스트로 확인했습니다.</div>
+      <img src="../../results/figures/fig03_length_confound.png" alt="신호 길이 교란">
+      <div class="cap">신호 길이 함정 검증: 불량이 길어 보이지만(왼쪽), 길이는 용접 위치마다 고정된 스케줄 값입니다(오른쪽).</div>
+    </div>
+    <div>
+      <h3>데이터 누출 방지 7가지</h3>
+      <ol>
+        <li>완전 중복 제거</li>
+        <li><b>차체 단위 분할</b> (StratifiedGroupKFold) — 같은 차체가 학습·평가에 섞이지 않게</li>
+        <li><b>시간순 홀드아웃</b> — 2024-02-21 이후 차체 4대(397점, 불량 24)는 마지막에 한 번만 평가</li>
+        <li>골든 파형은 학습 fold의 정상 샘플로만 생성</li>
+        <li>학습 샘플은 자기 자신을 뺀 평균(Leave-One-Out)과 비교</li>
+        <li>판정 임계값은 교차검증 예측(OOF)으로만 결정</li>
+        <li>결측 대치·표준화는 학습 데이터로만 fit</li>
+      </ol>
+      <h3>불균형 데이터 대응</h3>
+      <p>정확도는 '전부 정상'이라고만 해도 94%라서 쓰지 않았습니다. PR-AUC·검출률·오검출률을 기준으로 삼고, 클래스 가중치와 임계값 조정으로 불량 비중을 반영했습니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span>WELD-Q Monitor</span><span>src/features.py · src/train.py · tests/test_pipeline.py</span></div>
+</section>
+
+<!-- 4. 결과 -->
+<section class="page">
+  <div class="hdr"><h2>결과: 모델 성능과 중요 특징</h2><span class="no">4 / 6</span></div>
+  <p class="lead">랜덤포레스트가 미래 생산분(시간순 테스트)에서 PR-AUC 0.50으로 가장 좋았고, 단순 기준값 판정은 무작위 수준이었습니다.</p>
+  <div class="cols c23">
+    <div>
+      <table>
+        <tr><th>모델</th><th class="n">PR-AUC (95% CI)</th><th class="n">검출률</th><th class="n">정밀도</th><th class="n">오검출률</th></tr>
+        <tr class="hl"><td>랜덤포레스트</td><td class="n">0.503 (0.29~0.71)</td><td class="n">50%</td><td class="n">60%</td><td class="n">2.1%</td></tr>
+        <tr><td>XGBoost</td><td class="n">0.490 (0.28~0.69)</td><td class="n">50%</td><td class="n">44%</td><td class="n">4.0%</td></tr>
+        <tr><td>로지스틱 회귀</td><td class="n">0.235 (0.12~0.42)</td><td class="n">21%</td><td class="n">33%</td><td class="n">2.7%</td></tr>
+        <tr><td>기준값 판정</td><td class="n">0.049 (0.03~0.07)</td><td class="n">0%</td><td class="n">–</td><td class="n">0.0%</td></tr>
+      </table>
+      <div class="cap" style="margin:-1.5mm 0 3mm">시간순 테스트 397점(불량 24). 임계값은 교차검증 F1 최대 기준. 무작위 PR-AUC 기준선 0.060.</div>
+      <h3>해석</h3>
+      <ul>
+        <li><b>기준값 판정 실패</b>(ROC-AUC 0.41): 불량은 '크게 벗어난 파형'이 아니라 여러 특징의 미세한 조합 → 다변량 비선형 모델이 필요한 근거</li>
+        <li><b>중요 특징</b>: 전압 본 용접 평균·RMS, 예열 구간 전압, 전압 상승 기울기, V-I 상관 → 동저항 정보를 담은 전압과 예열 구간이 핵심</li>
+        <li><b>편향 점검</b>: 불량 편중 위치 2곳을 빼면 PR-AUC 0.28. 성능 일부가 '불량이 잦은 위치'에서 온다는 논문의 지적을 독립적으로 재확인</li>
+      </ul>
+    </div>
+    <div>
+      <img src="../../results/figures/fig07_pr_curves.png" alt="PR 곡선">
+      <div class="cap">정밀도-재현율 곡선. 왼쪽: 개발셋 차체 그룹 교차검증, 오른쪽: 시간순 테스트셋.</div>
+      <img src="../../results/figures/fig09_feature_importance.png" alt="특징 중요도" style="margin-top:3mm">
+      <div class="cap">랜덤포레스트 특징 중요도. 왼쪽: 테스트셋 순열 중요도(PR-AUC 감소량), 오른쪽: 학습 기준 불순도 중요도.</div>
+    </div>
+  </div>
+  <div class="foot"><span>WELD-Q Monitor</span><span>results/metrics_test.csv · feature_importance.csv · fig07</span></div>
+</section>
+
+<!-- 5. 공정 최적화 -->
+<section class="page">
+  <div class="hdr"><h2>생산기술 관점: 검사 기준 설계</h2><span class="no">5 / 6</span></div>
+  <p class="lead">'검출률 70% 이상' 기준(임계값 0.06)을 제안합니다. 용접점 24%만 재검사해서 불량 83%(20/24)를 찾았고, 전수 UT 대비 검사시간을 약 77% 줄입니다.</p>
+  <div class="cols c2">
+    <div>
+      <table>
+        <tr><th>판정 정책</th><th class="n">검출률</th><th class="n">오검출률</th><th class="n">TP/FP/FN</th><th class="n">UT 시간 절감</th><th class="n">검사원</th></tr>
+        <tr><td>F1 최대</td><td class="n">50.0%</td><td class="n">2.1%</td><td class="n">12/8/12</td><td class="n">95.9%</td><td class="n">1.3명</td></tr>
+        <tr class="hl"><td>검출률 ≥ 70% (제안)</td><td class="n">83.3%</td><td class="n">20.6%</td><td class="n">20/77/4</td><td class="n">76.8%</td><td class="n">7.5명</td></tr>
+        <tr><td>비용 최소 (유출=50×오검출)</td><td class="n">83.3%</td><td class="n">24.9%</td><td class="n">20/93/4</td><td class="n">72.7%</td><td class="n">8.9명</td></tr>
+        <tr><td>검출률 ≥ 90%</td><td class="n">95.8%</td><td class="n">67.6%</td><td class="n">23/252/1</td><td class="n">31.3%</td><td class="n">22.3명</td></tr>
+      </table>
+      <div class="cap" style="margin:-1.5mm 0 3mm">임계값은 개발셋에서 결정 → 테스트셋에 그대로 적용. 랜덤포레스트 기준.</div>
+      <h3>판단 근거</h3>
+      <ul>
+        <li>F1 최대 기준은 오검출이 적지만 <b>불량 절반이 유출</b> → 품질 측면에서 부적합</li>
+        <li>검출률 90% 이상은 재검사 68% → <b>전수검사와 차이가 없음</b></li>
+        <li>제안 기준: 같은 검사량의 무작위 샘플링(기대 검출률 24%)보다 <b>약 3.4배 효율</b></li>
+      </ul>
+      <div class="warn"><b>가상 조건:</b> UT 15초/점, 택트 60초/대, 공정 불량률 4.0%, 차체당 용접점 130개(데이터 평균). 재검사율 = p·검출률 + (1−p)·오검출률. 실제 라인 값으로 바꾸면 앱에서 즉시 다시 계산됩니다.</div>
+    </div>
+    <div>
+      <img src="../../results/figures/fig10_tradeoff.png" alt="Trade-off">
+      <div class="cap">왼쪽: 재검사 비율 대비 불량 검출률 (점선 = 무작위 샘플링). 오른쪽: 오검출률과 미검출률의 trade-off.</div>
+      <h3 style="margin-top:3mm">현장 운영안</h3>
+      <ol>
+        <li>AI 점수 상위 용접점을 우선 UT</li>
+        <li>기존 무작위 샘플링 일부 유지 → AI가 놓치는 유형 감시, 라벨 확보</li>
+        <li>불량 편중 위치는 스케줄·가압력·전극 정렬을 우선 점검</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>WELD-Q Monitor</span><span>results/inspection_policies.csv · src/inspection.py · fig10</span></div>
+</section>
+
+<!-- 6. 프로그램과 결론 -->
+<section class="page">
+  <div class="hdr"><h2>검사 프로그램, 한계, 직무 연결</h2><span class="no">6 / 6</span></div>
+  <div class="cols c32">
+    <div>
+      <img src="img/app_monitor.png" alt="WELD-Q Monitor 화면" style="border:1px solid #d5dbe3">
+      <div class="cap">WELD-Q Monitor (Streamlit). 테스트셋 397점을 생산 순서대로 순차 재생합니다(실제 설비 실시간 데이터 아님). 현재 파형과 위치별 정상 기준 파형 비교, 판정 점수, 주요 특징값의 정상 범위 이탈 표시. 다른 탭: 모델 성능 비교, 판정 기준·생산성 시뮬레이션, 데이터 분석, CSV·Excel 저장.</div>
+    </div>
+    <div>
+      <h3>한계 (그대로 보고)</h3>
+      <ul>
+        <li>테스트 불량 24점 → 신뢰구간이 넓음 (PR-AUC 0.29~0.71)</li>
+        <li>라벨은 일부 차체 샘플링 검사 결과 → 선택 편향 가능성</li>
+        <li>정규화로 물리 단위가 없어 동저항·입열을 직접 계산하지 못함</li>
+      </ul>
+      <h3>성능을 높이려면 (데이터 수집 제안)</h3>
+      <p>원시 단위 전류·전압·가압력, 날림 신호, 팁 드레싱 카운터를 수집하고 UT 결과를 라벨로 연계해야 합니다. 모델보다 <b>데이터 체계가 먼저</b>라는 것이 스마트팩토리 관점의 교훈입니다.</p>
+      <h3>섀시 아크(CO2) 용접으로의 확장</h3>
+      <p>구간 분리 → 파형 특징 → 그룹·시간 단위 검증 → 판정 기준별 검사량 계산의 절차는 아크 용접 모니터링에도 그대로 쓸 수 있습니다. 단, 단락 주기·아크 전압 변동 같은 특징과 기공·스패터 같은 불량 유형에 맞게 다시 설계해야 합니다.</p>
+      <h3>생산기술 직무 연결</h3>
+      <table>
+        <tr><td><b>불량 저감</b></td><td>불량 편중 위치 도출, 공정 신호 기반 선별</td></tr>
+        <tr><td><b>C/T·검사 공수</b></td><td>기준별 UT 시간·검사 인원 정량화</td></tr>
+        <tr><td><b>공정 설계</b></td><td>위치별 용접 스케줄 확인, 기준 파형 관리</td></tr>
+        <tr><td><b>스마트팩토리</b></td><td>데이터 품질 진단, 모니터링 시제품</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>WELD-Q Monitor</span><span>app/app.py · docs/01_technical_report.md</span></div>
+</section>
+
+</body>
+</html>

@@ -66,7 +66,7 @@ docs/               기술보고서, 포트폴리오 요약, 면접 Q&A, 코드 
 
 ## 4. 문서
 - [기술보고서](docs/01_technical_report.md)
-- [포트폴리오 요약](docs/02_portfolio_summary.md)
+- [포트폴리오 요약](docs/02_portfolio_summary.md) · [제출용 6장 PDF](docs/portfolio/WELD-Q_portfolio.pdf) (원본 HTML: docs/portfolio/portfolio.html)
 - [면접 예상 질문과 답변](docs/03_interview_QA.md)
 - [초보자용 코드·기술 설명서](docs/04_code_guide.md)
 
