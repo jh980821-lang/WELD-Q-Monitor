@@ -168,6 +168,10 @@ def main():
                    "dataset_commit": C.DATASET_COMMIT, "cross_split_identical_waveforms": int(len(leak))},
                   fp, ensure_ascii=False, indent=2)
     print("\nsaved results to", C.RESULT_DIR)
+    # 비교 기준: 위치별 과거 불량률만 쓴 순위 (결과: results/baseline_spot_history.csv)
+    from .baseline_spot import main as spot_baseline
+    print("\n### baseline: spot history vs RF (same inspection budget)")
+    spot_baseline()
 
 
 if __name__ == "__main__":

@@ -148,6 +148,38 @@ def test_cv_folds_have_disjoint_car_bodies():
 
 
 @pytest.mark.skipif(not (HAS_DATA and HAS_MODEL), reason="학습된 모델 없음 (python -m src.train)")
+def test_policy_table_follows_feature_set_and_matches_judgment():
+    """정책표(검출률≥70%)가 특징 세트별로 있고, 그 임계값으로 앱 엔진이 실제 판정한 결과와 일치하는지."""
+    from src.inference import WeldQEngine
+    pol = pd.read_csv(C.RESULT_DIR / "inspection_policies.csv")
+    eng = WeldQEngine()
+    expected = {"full": (0.059923, 20, 77, 4), "no_length": (0.065930, 18, 64, 6)}
+    y = eng.test.meta.fault.to_numpy()
+    for fs, (thr_ref, tp, fp, fn) in expected.items():
+        r = pol[(pol.model == "RandomForest") & (pol.feature_set == fs) & (pol.policy == "검출률 ≥ 70%")].iloc[0]
+        assert r.threshold == pytest.approx(thr_ref, abs=1e-6)
+        assert (r.test_tp, r.test_fp, r.test_fn) == (tp, fp, fn)
+        flag = eng.scores("RandomForest", fs) >= r.threshold
+        assert (int((flag & (y == 1)).sum()), int((flag & (y == 0)).sum()), int((~flag & (y == 1)).sum())) == (tp, fp, fn)
+
+
+@pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음")
+def test_spot_history_baseline_reference_values():
+    from src.baseline_spot import expected_detections, spot_history_scores
+    from src.data_loader import build_dataset
+    from sklearn.metrics import average_precision_score
+    m = build_dataset().meta
+    dev, test = m[m.split == "dev"].reset_index(drop=True), m[m.split == "test"].reset_index(drop=True)
+    oof, ts = spot_history_scores(dev, test)
+    assert average_precision_score(dev.fault, oof) == pytest.approx(0.2743, abs=5e-5)
+    assert average_precision_score(test.fault, ts) == pytest.approx(0.5100, abs=5e-5)
+    e = expected_detections(test.fault.to_numpy(), ts, 97)
+    assert e["expected_detected"] == pytest.approx(19.16, abs=0.005)
+    assert (e["n_above_cut"], e["faults_above_cut"], e["tie_size"], e["tie_faults"]) == (87, 19, 310, 5)
+    assert 97 * test.fault.mean() == pytest.approx(5.86, abs=0.005)
+
+
+@pytest.mark.skipif(not (HAS_DATA and HAS_MODEL), reason="학습된 모델 없음 (python -m src.train)")
 def test_saved_model_reproduces_results():
     from src.inference import WeldQEngine
     eng = WeldQEngine()

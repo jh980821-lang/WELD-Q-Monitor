@@ -71,11 +71,15 @@ model = st.sidebar.selectbox("판정 모델", eng.models(fs), index=eng.models(f
 scores = get_scores(model, fs)
 thr_default = eng.default_threshold(model, fs)
 lo, hi = float(np.min(scores)), float(np.max(scores))
+# 기본값은 OOF 에서 정한 임계값 그대로(반올림·잘림 없이) 사용한다.
+# 모델·특징 세트마다 위젯 key 를 달리해, 전환하면 그 조합의 기본값으로 초기화되게 한다.
 if model == "Rule":
-    thr = st.sidebar.slider("불량 판정 기준 (기준편차비)", 0.0, max(5.0, round(hi, 1)),
-                            float(min(thr_default, max(5.0, hi))), 0.05)
+    rule_max = float(np.ceil(max(5.0, hi, thr_default) * 1.1))  # 테스트 최댓값보다 큰 OOF 기준도 선택 가능
+    thr = st.sidebar.slider("불량 판정 기준 (기준편차비)", 0.0, rule_max, float(thr_default), 0.001,
+                            format="%.3f", key=f"thr_{model}_{fs}")
 else:
-    thr = st.sidebar.slider("불량 판정 기준 (점수 임계값)", 0.0, 1.0, float(round(thr_default, 3)), 0.005,
+    thr = st.sidebar.slider("불량 판정 기준 (점수 임계값)", 0.0, 1.0, float(thr_default), 0.001,
+                            format="%.3f", key=f"thr_{model}_{fs}",
                             help="점수 ≥ 기준이면 '불량 의심' → 초음파 재검사 대상")
 st.sidebar.caption(f"검증(OOF) F1 최대 기준값: **{thr_default:.3f}**")
 
@@ -288,7 +292,7 @@ with tab_sim:
 
     st.markdown("##### 판정 정책 비교 (기준값은 개발셋 OOF로 결정 → 테스트셋에 적용, 기본 공정조건)")
     pol = load_csv("inspection_policies.csv")
-    pol = pol[pol.model == model].copy()
+    pol = pol[(pol.model == model) & (pol.feature_set == fs)].copy()  # 선택한 모델·특징 세트의 정책만
     show = pol[["policy", "threshold", "test_recall", "test_false_alarm_rate", "test_tp", "test_fp", "test_fn",
                 "test_ut_time_saving_vs_full", "test_inspectors_needed"]]
     st.dataframe(show.rename(columns={"policy": "정책", "threshold": "기준값", "test_recall": "검출률",

@@ -81,8 +81,9 @@ def main():
     pr = pd.read_csv(C.RESULT_DIR / "predictions.csv")
     p = ProcessParams()
     rows = []
-    for model in ["RandomForest", "XGBoost", "LogReg", "Rule"]:
-        sub = pr[(pr.model == model) & (pr.feature_set == "full")]
+    # 정책표는 모델 × 특징 세트(full / no_length) 별로 만든다 → 앱에서 선택한 조합과 판정이 일치
+    for fs, model in [(fs, m) for fs in ["full", "no_length"] for m in ["RandomForest", "XGBoost", "LogReg", "Rule"]]:
+        sub = pr[(pr.model == model) & (pr.feature_set == fs)]
         oof, te = sub[sub.split == "dev_oof"], sub[sub.split == "test"]
         policies = {
             "F1 최대": None, "비용 최소(FN=50×FP)": "cost",
@@ -98,22 +99,23 @@ def main():
                 thr = recommend(oof.fault.values, oof.score.values, p, min_recall=pol)["threshold"]
             r_oof = simulate(oof.fault.values, oof.score.values, thr, p)
             r_te = simulate(te.fault.values, te.score.values, thr, p)
-            rows.append({"model": model, "policy": pname, "threshold": thr,
+            rows.append({"model": model, "feature_set": fs, "policy": pname, "threshold": thr,
                          **{f"oof_{k}": r_oof[k] for k in ["recall", "false_alarm_rate", "flag_rate"]},
                          **{f"test_{k}": r_te[k] for k in [
                              "recall", "false_alarm_rate", "precision", "tp", "fp", "fn", "n_flagged", "flag_rate",
                              "ut_time_saving_vs_full", "inspectors_needed", "escaped_per_1000_bodies",
                              "relative_cost"]}})
-        # 전체 곡선 저장 (테스트셋, 그래프용)
-        sw = sweep(te.fault.values, te.score.values, p)
-        sw.assign(model=model).to_csv(C.RESULT_DIR / f"tradeoff_test_{model}.csv", index=False)
+        # 전체 곡선 저장 (테스트셋, 그래프용 — 보고서 그림은 full 기준)
+        if fs == "full":
+            sw = sweep(te.fault.values, te.score.values, p)
+            sw.assign(model=model).to_csv(C.RESULT_DIR / f"tradeoff_test_{model}.csv", index=False)
     out = pd.DataFrame(rows)
     out.to_csv(C.RESULT_DIR / "inspection_policies.csv", index=False, encoding="utf-8-sig")
     with open(C.RESULT_DIR / "process_params.json", "w", encoding="utf-8") as f:
         import json
         json.dump({**asdict(p), "note": "가상 시뮬레이션 조건 (실제 라인 값 아님)"}, f, ensure_ascii=False, indent=2)
     pd.set_option("display.width", 250)
-    print(out[["model", "policy", "threshold", "oof_recall", "test_recall", "test_false_alarm_rate",
+    print(out[["model", "feature_set", "policy", "threshold", "oof_recall", "test_recall", "test_false_alarm_rate",
                "test_tp", "test_fp", "test_fn", "test_ut_time_saving_vs_full", "test_inspectors_needed"]]
           .round(3).to_string())
 

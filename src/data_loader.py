@@ -111,6 +111,8 @@ def phase_bounds(v: np.ndarray, length: int) -> tuple[int, int]:
 
 
 def load_raw() -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
+    # 새 설치(원본 없음)에서도 앱·학습이 바로 동작하도록: 없으면 고정 커밋에서 받고, 있으면 해시만 검증
+    download_raw()
     lab = pd.read_csv(C.RAW_DIR / "labels.csv")
     sig = {}
     for name in C.SIGNALS:
