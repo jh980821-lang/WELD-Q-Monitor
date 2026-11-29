@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import urllib.request
 from dataclasses import dataclass
 
@@ -17,16 +18,58 @@ import pandas as pd
 from . import config as C
 
 
-def download_raw(force: bool = False) -> None:
-    """GitHub 원본 CSV를 data/raw 에 내려받는다 (이미 있으면 생략)."""
+def sha256_of(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fp:
+        for chunk in iter(lambda: fp.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download_raw(force: bool = False) -> dict[str, str]:
+    """원본 CSV 4개를 준비하고 SHA256 으로 무결성을 검증한다.
+
+    - 로컬에 있으면 다운로드 없이 해시만 확인해 재사용
+    - 없으면(또는 force) 고정 커밋(config.DATASET_COMMIT)의 raw URL 에서 받아 검증 후 저장
+    - 해시가 다르면 ValueError (다른 버전·손상된 파일로 실험하는 것을 막기 위함)
+    반환: {파일명: "reused" | "downloaded"}
+    """
     C.RAW_DIR.mkdir(parents=True, exist_ok=True)
-    base = "https://raw.githubusercontent.com/smartdatapolito/resistance_spot_welding_dataset/main/"
+    status = {}
     for f in C.RAW_FILES:
         dst = C.RAW_DIR / f
+        expected = C.RAW_SHA256[f]
         if dst.exists() and not force:
+            got = sha256_of(dst)
+            if got != expected:
+                raise ValueError(f"{f}: SHA256 불일치 (로컬 {got[:12]}… / 기대 {expected[:12]}…). "
+                                 "파일을 지우고 다시 실행하면 고정 커밋에서 새로 받습니다.")
+            status[f] = "reused"
             continue
-        print(f"downloading {f} ...")
-        urllib.request.urlretrieve(base + f, dst)
+        tmp = dst.with_suffix(dst.suffix + ".part")
+        print(f"downloading {f} (commit {C.DATASET_COMMIT[:7]}) ...")
+        urllib.request.urlretrieve(C.RAW_BASE_URL + f, tmp)
+        got = sha256_of(tmp)
+        if got != expected:
+            tmp.unlink(missing_ok=True)
+            raise ValueError(f"{f}: 다운로드 파일 SHA256 불일치 ({got[:12]}…)")
+        tmp.replace(dst)
+        status[f] = "downloaded"
+    return status
+
+
+def cross_split_duplicates(data: "WeldData") -> pd.DataFrame:
+    """dev 와 test 양쪽에 '3채널 파형이 완전히 같은' 샘플이 있는지 찾는다.
+
+    같은 파형이 학습과 평가에 동시에 들어가면 모델이 답을 외워 성능이 부풀려진다.
+    반환: 양쪽에 걸친 중복 행 (없으면 빈 DataFrame)
+    """
+    stacked = np.ascontiguousarray(np.concatenate([data.signals[k] for k in C.SIGNALS], axis=1))
+    digests = np.array([hashlib.sha1(row.tobytes()).hexdigest() for row in stacked])
+    m = data.meta.assign(_h=digests)
+    both = m.groupby("_h")["split"].nunique()
+    leak = m[m["_h"].isin(both[both > 1].index)]
+    return leak.drop(columns="_h")
 
 
 @dataclass
@@ -146,9 +189,10 @@ def data_quality_report(meta_raw: pd.DataFrame, sig_raw: dict[str, np.ndarray]) 
 
 
 if __name__ == "__main__":
-    download_raw()
+    print("raw files:", download_raw())
     d = build_dataset(use_cache=False)
     m = d.meta
+    print("dev/test cross-split identical waveforms:", len(cross_split_duplicates(d)))
     print(m.groupby("split")["fault"].agg(["count", "sum"]))
     print("removed exact duplicates:", int(m["exact_duplicate_removed"].iloc[0]))
     print("phase gap found:", (m["p2_start"] > 0).mean())

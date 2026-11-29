@@ -5,5 +5,7 @@
   "n_test_fault": 24,
   "n_test_biased_spot_faults": 7,
   "cv": "StratifiedGroupKFold(5) by car_body",
-  "seed": 42
+  "seed": 42,
+  "dataset_commit": "cae57b522dd7b923d592ea7ff7e8092baa362416",
+  "cross_split_identical_waveforms": 0
 }

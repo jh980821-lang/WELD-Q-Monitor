@@ -3930,7 +3930,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1974,27,128,test,-1,0,0.07064590751867512,LogReg,full
 1975,27,157,test,-1,0,0.01122865548415851,LogReg,full
 0,0,0,dev_oof,0,0,0.09061823289895839,RandomForest,full
-1,0,1,dev_oof,0,0,0.15779473446433642,RandomForest,full
+1,0,1,dev_oof,0,0,0.1577947344643364,RandomForest,full
 2,0,2,dev_oof,0,0,0.23891154473890727,RandomForest,full
 3,0,3,dev_oof,0,0,0.02348461653553419,RandomForest,full
 4,0,4,dev_oof,0,0,0.003759343948233668,RandomForest,full
@@ -4039,7 +4039,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 107,0,107,dev_oof,0,0,0.07424729363294809,RandomForest,full
 108,0,108,dev_oof,0,0,0.15285859950733874,RandomForest,full
 109,0,109,dev_oof,0,0,0.04295576478668506,RandomForest,full
-110,0,110,dev_oof,0,0,0.06225461431360609,RandomForest,full
+110,0,110,dev_oof,0,0,0.0622546143136061,RandomForest,full
 111,0,111,dev_oof,0,0,0.013793830750668286,RandomForest,full
 112,0,112,dev_oof,0,0,0.04341035544962659,RandomForest,full
 113,0,113,dev_oof,0,0,0.007922099915325994,RandomForest,full
@@ -4230,7 +4230,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 298,2,55,dev_oof,1,0,0.005675589559361179,RandomForest,full
 299,2,56,dev_oof,1,0,0.03258385452326709,RandomForest,full
 300,2,57,dev_oof,1,0,0.04716761066211856,RandomForest,full
-301,2,58,dev_oof,1,0,0.04457626234987694,RandomForest,full
+301,2,58,dev_oof,1,0,0.044576262349876945,RandomForest,full
 302,2,59,dev_oof,1,0,0.038967597483735045,RandomForest,full
 303,2,60,dev_oof,1,0,0.019635771445238526,RandomForest,full
 304,2,61,dev_oof,1,0,0.0,RandomForest,full
@@ -4245,7 +4245,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 313,2,70,dev_oof,1,0,0.0,RandomForest,full
 314,2,71,dev_oof,1,0,0.009841106494354128,RandomForest,full
 315,2,72,dev_oof,1,0,0.0,RandomForest,full
-316,2,73,dev_oof,1,0,0.32812193206723106,RandomForest,full
+316,2,73,dev_oof,1,0,0.328121932067231,RandomForest,full
 317,2,74,dev_oof,1,0,0.0,RandomForest,full
 318,2,75,dev_oof,1,0,0.03672593217665266,RandomForest,full
 319,2,76,dev_oof,1,0,0.03894241107119076,RandomForest,full
@@ -4321,7 +4321,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 389,3,10,dev_oof,3,0,0.20404065591882406,RandomForest,full
 390,3,11,dev_oof,3,0,0.0019363564041368338,RandomForest,full
 391,3,12,dev_oof,3,0,0.01155738499737455,RandomForest,full
-392,3,13,dev_oof,3,0,0.09971894431174864,RandomForest,full
+392,3,13,dev_oof,3,0,0.09971894431174866,RandomForest,full
 393,3,14,dev_oof,3,0,0.0076218167819548654,RandomForest,full
 394,3,15,dev_oof,3,0,0.017358388231691217,RandomForest,full
 395,3,16,dev_oof,3,0,0.003864696734059098,RandomForest,full
@@ -4422,7 +4422,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 490,3,111,dev_oof,3,0,0.021480646763495283,RandomForest,full
 491,3,112,dev_oof,3,0,0.07737521620327323,RandomForest,full
 492,3,113,dev_oof,3,0,0.04435996960472781,RandomForest,full
-493,3,114,dev_oof,3,0,0.18255512744004518,RandomForest,full
+493,3,114,dev_oof,3,0,0.18255512744004515,RandomForest,full
 494,3,115,dev_oof,3,0,0.013644600396948791,RandomForest,full
 495,3,116,dev_oof,3,0,0.003922036595067621,RandomForest,full
 496,3,117,dev_oof,3,0,0.01165303855416824,RandomForest,full
@@ -4515,7 +4515,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 583,4,81,dev_oof,0,0,0.04857575392080722,RandomForest,full
 584,4,82,dev_oof,0,0,0.001850040749796251,RandomForest,full
 585,4,83,dev_oof,0,0,0.02327454336017735,RandomForest,full
-586,4,84,dev_oof,0,1,0.4084573871645559,RandomForest,full
+586,4,84,dev_oof,0,1,0.40845738716455593,RandomForest,full
 587,4,85,dev_oof,0,0,0.01181840344908128,RandomForest,full
 588,4,86,dev_oof,0,0,0.011675687455754362,RandomForest,full
 589,4,87,dev_oof,0,0,0.0229750113289277,RandomForest,full
@@ -4577,7 +4577,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 645,5,7,dev_oof,3,0,0.13601597709206353,RandomForest,full
 646,5,8,dev_oof,3,0,0.0,RandomForest,full
 647,5,9,dev_oof,3,0,0.06702091679022384,RandomForest,full
-648,5,10,dev_oof,3,0,0.10982291665358719,RandomForest,full
+648,5,10,dev_oof,3,0,0.10982291665358718,RandomForest,full
 649,5,11,dev_oof,3,0,0.03247309815435686,RandomForest,full
 650,5,12,dev_oof,3,0,0.007737399733298987,RandomForest,full
 651,5,13,dev_oof,3,0,0.05369932769732048,RandomForest,full
@@ -4599,7 +4599,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 667,5,29,dev_oof,3,0,0.0038323604365651616,RandomForest,full
 668,5,30,dev_oof,3,0,0.029118837858771413,RandomForest,full
 669,5,31,dev_oof,3,0,0.052848152931558375,RandomForest,full
-670,5,32,dev_oof,3,0,0.24337281797632235,RandomForest,full
+670,5,32,dev_oof,3,0,0.24337281797632232,RandomForest,full
 671,5,33,dev_oof,3,0,0.0019156722354813048,RandomForest,full
 672,5,34,dev_oof,3,0,0.0535693346747341,RandomForest,full
 673,5,35,dev_oof,3,0,0.015548147609453942,RandomForest,full
@@ -4776,11 +4776,11 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 855,9,108,dev_oof,1,0,0.1316786340653822,RandomForest,full
 856,9,110,dev_oof,1,0,0.04429274516255247,RandomForest,full
 857,9,118,dev_oof,1,0,0.03663243154140091,RandomForest,full
-858,10,103,dev_oof,1,0,0.1291126047935773,RandomForest,full
+858,10,103,dev_oof,1,0,0.12911260479357733,RandomForest,full
 859,11,137,dev_oof,2,0,0.03360656604846261,RandomForest,full
 860,11,139,dev_oof,2,0,0.08892706299595388,RandomForest,full
 861,11,140,dev_oof,2,0,0.029042318349437834,RandomForest,full
-862,11,141,dev_oof,2,0,0.08935333265856055,RandomForest,full
+862,11,141,dev_oof,2,0,0.08935333265856057,RandomForest,full
 863,11,142,dev_oof,2,0,0.03498038139321321,RandomForest,full
 864,11,146,dev_oof,2,0,0.030805498617369816,RandomForest,full
 865,11,147,dev_oof,2,0,0.18832643465860516,RandomForest,full
@@ -4826,7 +4826,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 905,13,148,dev_oof,4,0,0.14439704714123747,RandomForest,full
 906,13,154,dev_oof,4,0,0.011594672382842026,RandomForest,full
 907,14,101,dev_oof,1,0,0.26542164102895094,RandomForest,full
-908,14,103,dev_oof,1,0,0.2172803351375719,RandomForest,full
+908,14,103,dev_oof,1,0,0.21728033513757186,RandomForest,full
 909,14,145,dev_oof,1,0,0.0,RandomForest,full
 910,15,145,dev_oof,4,0,0.034104012603709946,RandomForest,full
 911,16,145,dev_oof,4,0,0.005837652211729622,RandomForest,full
@@ -4860,7 +4860,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 939,17,31,dev_oof,1,0,0.0214760768959493,RandomForest,full
 940,17,32,dev_oof,1,0,0.04094787457998655,RandomForest,full
 941,17,33,dev_oof,1,0,0.007929852144589427,RandomForest,full
-942,17,34,dev_oof,1,1,0.03518857053210933,RandomForest,full
+942,17,34,dev_oof,1,1,0.035188570532109324,RandomForest,full
 943,17,35,dev_oof,1,0,0.052628379214828824,RandomForest,full
 944,17,36,dev_oof,1,0,0.03302616754961365,RandomForest,full
 945,17,37,dev_oof,1,0,0.007445388713114917,RandomForest,full
@@ -4900,7 +4900,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 979,17,70,dev_oof,1,0,0.03260609557107069,RandomForest,full
 980,17,71,dev_oof,1,0,0.02293922758381823,RandomForest,full
 981,17,72,dev_oof,1,0,0.009183668769354522,RandomForest,full
-982,17,73,dev_oof,1,1,0.295442236200628,RandomForest,full
+982,17,73,dev_oof,1,1,0.29544223620062793,RandomForest,full
 983,17,74,dev_oof,1,0,0.005868647380766224,RandomForest,full
 984,17,75,dev_oof,1,1,0.4534514892544654,RandomForest,full
 985,17,76,dev_oof,1,0,0.06845881856727135,RandomForest,full
@@ -4930,7 +4930,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1009,17,100,dev_oof,1,0,0.03518653169991234,RandomForest,full
 1010,17,101,dev_oof,1,0,0.05683349833274326,RandomForest,full
 1011,17,102,dev_oof,1,0,0.003920250195465207,RandomForest,full
-1012,17,103,dev_oof,1,1,0.29695271930563494,RandomForest,full
+1012,17,103,dev_oof,1,1,0.2969527193056349,RandomForest,full
 1013,17,104,dev_oof,1,0,0.0720328572566103,RandomForest,full
 1014,17,105,dev_oof,1,0,0.07976326307720945,RandomForest,full
 1015,17,106,dev_oof,1,0,0.09369719161766589,RandomForest,full
@@ -4992,7 +4992,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1071,20,7,dev_oof,4,0,0.11376107558109894,RandomForest,full
 1072,20,8,dev_oof,4,0,0.005799881986404834,RandomForest,full
 1073,20,9,dev_oof,4,0,0.032977761354327895,RandomForest,full
-1074,20,10,dev_oof,4,0,0.2090023972164986,RandomForest,full
+1074,20,10,dev_oof,4,0,0.20900239721649858,RandomForest,full
 1075,20,11,dev_oof,4,0,0.002,RandomForest,full
 1076,20,12,dev_oof,4,0,0.024986482037768074,RandomForest,full
 1077,20,13,dev_oof,4,0,0.0248256130420489,RandomForest,full
@@ -5001,7 +5001,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1080,20,16,dev_oof,4,0,0.05684203170778771,RandomForest,full
 1081,20,17,dev_oof,4,0,0.0019109374999999999,RandomForest,full
 1082,20,18,dev_oof,4,0,0.017347633729544468,RandomForest,full
-1083,20,19,dev_oof,4,0,0.07370549571813584,RandomForest,full
+1083,20,19,dev_oof,4,0,0.07370549571813585,RandomForest,full
 1084,20,20,dev_oof,4,0,0.0036306074841705813,RandomForest,full
 1085,20,21,dev_oof,4,0,0.04088560731412419,RandomForest,full
 1086,20,22,dev_oof,4,0,0.06043962953643263,RandomForest,full
@@ -5076,7 +5076,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1155,20,90,dev_oof,4,0,0.0055425423588661964,RandomForest,full
 1156,20,91,dev_oof,4,0,0.09537418630652723,RandomForest,full
 1157,20,92,dev_oof,4,0,0.09191820546002369,RandomForest,full
-1158,20,93,dev_oof,4,0,0.12676147287594489,RandomForest,full
+1158,20,93,dev_oof,4,0,0.1267614728759449,RandomForest,full
 1159,20,94,dev_oof,4,0,0.15170091485860576,RandomForest,full
 1160,20,95,dev_oof,4,0,0.007744412878787878,RandomForest,full
 1161,20,96,dev_oof,4,0,0.034798616816537994,RandomForest,full
@@ -5126,7 +5126,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1205,21,15,dev_oof,2,0,0.003856281271129141,RandomForest,full
 1206,21,16,dev_oof,2,0,0.124000890796268,RandomForest,full
 1207,21,17,dev_oof,2,0,0.003964071856287425,RandomForest,full
-1208,21,18,dev_oof,2,0,0.029415338384214354,RandomForest,full
+1208,21,18,dev_oof,2,0,0.029415338384214357,RandomForest,full
 1209,21,19,dev_oof,2,0,0.04729275587901708,RandomForest,full
 1210,21,20,dev_oof,2,0,0.02741369997473192,RandomForest,full
 1211,21,21,dev_oof,2,0,0.03811661584191239,RandomForest,full
@@ -5272,7 +5272,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1351,22,29,dev_oof,0,0,0.11145909067516561,RandomForest,full
 1352,22,30,dev_oof,0,0,0.04087752137773087,RandomForest,full
 1353,22,31,dev_oof,0,0,0.03721632206768596,RandomForest,full
-1354,22,32,dev_oof,0,0,0.03720639566962058,RandomForest,full
+1354,22,32,dev_oof,0,0,0.03720639566962057,RandomForest,full
 1355,22,33,dev_oof,0,0,0.03698068925747009,RandomForest,full
 1356,22,34,dev_oof,0,0,0.04485382680365068,RandomForest,full
 1357,22,35,dev_oof,0,0,0.005797833704692299,RandomForest,full
@@ -5333,7 +5333,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1412,22,89,dev_oof,0,0,0.0076871422223054545,RandomForest,full
 1413,22,90,dev_oof,0,0,0.017537369859938107,RandomForest,full
 1414,22,91,dev_oof,0,0,0.02537143594794573,RandomForest,full
-1415,22,92,dev_oof,0,0,0.035229707998448156,RandomForest,full
+1415,22,92,dev_oof,0,0,0.03522970799844816,RandomForest,full
 1416,22,93,dev_oof,0,0,0.019832883021619035,RandomForest,full
 1417,22,94,dev_oof,0,0,0.017666409487945095,RandomForest,full
 1418,22,95,dev_oof,0,0,0.013810682661898938,RandomForest,full
@@ -5348,7 +5348,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1427,22,104,dev_oof,0,0,0.17530679709736682,RandomForest,full
 1428,22,105,dev_oof,0,1,0.24950380742574063,RandomForest,full
 1429,22,106,dev_oof,0,0,0.0841837195491929,RandomForest,full
-1430,22,107,dev_oof,0,0,0.20908394090442953,RandomForest,full
+1430,22,107,dev_oof,0,0,0.20908394090442955,RandomForest,full
 1431,22,108,dev_oof,0,0,0.13264984342132538,RandomForest,full
 1432,22,109,dev_oof,0,0,0.019473296452852857,RandomForest,full
 1433,22,110,dev_oof,0,0,0.09632177800610053,RandomForest,full
@@ -5428,7 +5428,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1507,23,57,dev_oof,2,0,0.013782337814581207,RandomForest,full
 1508,23,58,dev_oof,2,0,0.013838506242172576,RandomForest,full
 1509,23,59,dev_oof,2,0,0.011879639226619223,RandomForest,full
-1510,23,60,dev_oof,2,1,0.3637222447644164,RandomForest,full
+1510,23,60,dev_oof,2,1,0.36372224476441645,RandomForest,full
 1511,23,61,dev_oof,2,0,0.0038461538461538464,RandomForest,full
 1512,23,62,dev_oof,2,0,0.12399029508954774,RandomForest,full
 1513,23,63,dev_oof,2,0,0.11826602575508324,RandomForest,full
@@ -5559,7 +5559,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1638,24,59,test,-1,0,0.031083449566659482,RandomForest,full
 1639,24,60,test,-1,0,0.27483619776951257,RandomForest,full
 1640,24,61,test,-1,0,0.001894736842105263,RandomForest,full
-1641,24,62,test,-1,0,0.1426788786580239,RandomForest,full
+1641,24,62,test,-1,0,0.14267887865802392,RandomForest,full
 1642,24,63,test,-1,0,0.1296002860730106,RandomForest,full
 1643,24,64,test,-1,0,0.001931122448979592,RandomForest,full
 1644,24,65,test,-1,0,0.002,RandomForest,full
@@ -5600,7 +5600,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1679,24,100,test,-1,0,0.015254170526599926,RandomForest,full
 1680,24,101,test,-1,0,0.019207051568188572,RandomForest,full
 1681,24,102,test,-1,0,0.00783425220174725,RandomForest,full
-1682,24,103,test,-1,0,0.07234353068222975,RandomForest,full
+1682,24,103,test,-1,0,0.07234353068222978,RandomForest,full
 1683,24,104,test,-1,0,0.05645949703202709,RandomForest,full
 1684,24,105,test,-1,0,0.3191000100868285,RandomForest,full
 1685,24,106,test,-1,0,0.08010456692987934,RandomForest,full
@@ -5629,7 +5629,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1708,24,131,test,-1,0,0.0195851118173702,RandomForest,full
 1709,24,133,test,-1,0,0.0,RandomForest,full
 1710,24,135,test,-1,0,0.039029725792949076,RandomForest,full
-1711,25,73,test,-1,1,0.5138258279494669,RandomForest,full
+1711,25,73,test,-1,1,0.513825827949467,RandomForest,full
 1712,25,75,test,-1,1,0.41560566850643393,RandomForest,full
 1713,25,77,test,-1,1,0.5510172321024369,RandomForest,full
 1714,25,78,test,-1,1,0.3356623616290763,RandomForest,full
@@ -5764,7 +5764,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1843,26,128,test,-1,0,0.01962967665081339,RandomForest,full
 1844,26,129,test,-1,0,0.04426989898090036,RandomForest,full
 1845,26,130,test,-1,0,0.0642191430814787,RandomForest,full
-1846,26,131,test,-1,0,0.028770097628918495,RandomForest,full
+1846,26,131,test,-1,0,0.028770097628918488,RandomForest,full
 1847,26,135,test,-1,0,0.04093039257324646,RandomForest,full
 1848,26,157,test,-1,0,0.0,RandomForest,full
 1849,27,0,test,-1,0,0.12814929317808427,RandomForest,full
@@ -5819,16 +5819,16 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1898,27,50,test,-1,0,0.028476853862449043,RandomForest,full
 1899,27,51,test,-1,0,0.007537567903738376,RandomForest,full
 1900,27,52,test,-1,0,0.03097557718380095,RandomForest,full
-1901,27,53,test,-1,0,0.023095615086637173,RandomForest,full
+1901,27,53,test,-1,0,0.023095615086637176,RandomForest,full
 1902,27,54,test,-1,0,0.03091684048262421,RandomForest,full
 1903,27,55,test,-1,0,0.024915901992620632,RandomForest,full
 1904,27,56,test,-1,0,0.02288003670618175,RandomForest,full
 1905,27,57,test,-1,0,0.013634120388932495,RandomForest,full
 1906,27,58,test,-1,0,0.026964561514186462,RandomForest,full
 1907,27,59,test,-1,0,0.02699064837146044,RandomForest,full
-1908,27,60,test,-1,1,0.45628622189509177,RandomForest,full
+1908,27,60,test,-1,1,0.4562862218950917,RandomForest,full
 1909,27,61,test,-1,0,0.009407878592260204,RandomForest,full
-1910,27,62,test,-1,0,0.23352758232349932,RandomForest,full
+1910,27,62,test,-1,0,0.23352758232349935,RandomForest,full
 1911,27,63,test,-1,1,0.060330682679830924,RandomForest,full
 1912,27,64,test,-1,0,0.054072262116481924,RandomForest,full
 1913,27,64,test,-1,0,0.0019822587624405016,RandomForest,full
@@ -5875,7 +5875,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1954,27,104,test,-1,0,0.19157717918853273,RandomForest,full
 1955,27,105,test,-1,0,0.5149228588755967,RandomForest,full
 1956,27,106,test,-1,0,0.11559943442744136,RandomForest,full
-1957,27,107,test,-1,0,0.16878234245498497,RandomForest,full
+1957,27,107,test,-1,0,0.16878234245498494,RandomForest,full
 1958,27,108,test,-1,0,0.056678373364619346,RandomForest,full
 1959,27,109,test,-1,0,0.040746986899290585,RandomForest,full
 1960,27,110,test,-1,0,0.08001669299298161,RandomForest,full
@@ -11835,7 +11835,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 43,0,43,dev_oof,0,0,0.01553001731545388,RandomForest,no_length
 44,0,44,dev_oof,0,0,0.015601772402485685,RandomForest,no_length
 45,0,45,dev_oof,0,0,0.004,RandomForest,no_length
-46,0,46,dev_oof,0,0,0.023181165040230097,RandomForest,no_length
+46,0,46,dev_oof,0,0,0.0231811650402301,RandomForest,no_length
 47,0,47,dev_oof,0,0,0.1262934622141323,RandomForest,no_length
 48,0,48,dev_oof,0,0,0.01545436920566985,RandomForest,no_length
 49,0,49,dev_oof,0,0,0.0076424171844502045,RandomForest,no_length
@@ -11896,7 +11896,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 104,0,104,dev_oof,0,0,0.04107313208116537,RandomForest,no_length
 105,0,105,dev_oof,0,0,0.058783204540875114,RandomForest,no_length
 106,0,106,dev_oof,0,0,0.047149511950855656,RandomForest,no_length
-107,0,107,dev_oof,0,0,0.08008246240781487,RandomForest,no_length
+107,0,107,dev_oof,0,0,0.08008246240781489,RandomForest,no_length
 108,0,108,dev_oof,0,0,0.18136164490820234,RandomForest,no_length
 109,0,109,dev_oof,0,0,0.031008930015684957,RandomForest,no_length
 110,0,110,dev_oof,0,0,0.057906900333555014,RandomForest,no_length
@@ -12032,7 +12032,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 240,1,118,dev_oof,4,0,0.03684425233109137,RandomForest,no_length
 241,1,121,dev_oof,4,0,0.06364082707416288,RandomForest,no_length
 242,1,122,dev_oof,4,0,0.0038105957845629606,RandomForest,no_length
-243,2,0,dev_oof,1,0,0.06850296568484324,RandomForest,no_length
+243,2,0,dev_oof,1,0,0.06850296568484322,RandomForest,no_length
 244,2,1,dev_oof,1,0,0.04675075323487479,RandomForest,no_length
 245,2,2,dev_oof,1,0,0.060428114039562345,RandomForest,no_length
 246,2,3,dev_oof,1,0,0.011549133887848952,RandomForest,no_length
@@ -12131,7 +12131,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 339,2,96,dev_oof,1,0,0.013526080532519372,RandomForest,no_length
 340,2,97,dev_oof,1,0,0.05716848909101158,RandomForest,no_length
 341,2,98,dev_oof,1,0,0.007778147018310281,RandomForest,no_length
-342,2,99,dev_oof,1,0,0.060034189247827545,RandomForest,no_length
+342,2,99,dev_oof,1,0,0.06003418924782754,RandomForest,no_length
 343,2,100,dev_oof,1,0,0.009860828772478498,RandomForest,no_length
 344,2,101,dev_oof,1,0,0.02516231520419244,RandomForest,no_length
 345,2,102,dev_oof,1,0,0.0,RandomForest,no_length
@@ -12256,7 +12256,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 464,3,85,dev_oof,3,0,0.017687636147803117,RandomForest,no_length
 465,3,86,dev_oof,3,0,0.08566682402782472,RandomForest,no_length
 466,3,87,dev_oof,3,0,0.0038774860779634047,RandomForest,no_length
-467,3,88,dev_oof,3,0,0.06298529996573148,RandomForest,no_length
+467,3,88,dev_oof,3,0,0.06298529996573146,RandomForest,no_length
 468,3,89,dev_oof,3,0,0.05129553539502647,RandomForest,no_length
 469,3,90,dev_oof,3,0,0.0055159999402418156,RandomForest,no_length
 470,3,91,dev_oof,3,0,0.025057363605771224,RandomForest,no_length
@@ -12386,7 +12386,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 594,4,92,dev_oof,0,0,0.0019356477561388653,RandomForest,no_length
 595,4,93,dev_oof,0,0,0.023431827472196055,RandomForest,no_length
 596,4,94,dev_oof,0,0,0.02191044143135933,RandomForest,no_length
-597,4,95,dev_oof,0,0,0.0210595132909999,RandomForest,no_length
+597,4,95,dev_oof,0,0,0.021059513290999896,RandomForest,no_length
 598,4,96,dev_oof,0,0,0.007816360170196336,RandomForest,no_length
 599,4,97,dev_oof,0,0,0.005788314987298899,RandomForest,no_length
 600,4,98,dev_oof,0,0,0.0019339542760372565,RandomForest,no_length
@@ -12415,13 +12415,13 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 623,4,121,dev_oof,0,0,0.04428533740805413,RandomForest,no_length
 624,4,122,dev_oof,0,0,0.0,RandomForest,no_length
 625,4,123,dev_oof,0,0,0.0039009083402146987,RandomForest,no_length
-626,4,124,dev_oof,0,0,0.036791779181751305,RandomForest,no_length
+626,4,124,dev_oof,0,0,0.0367917791817513,RandomForest,no_length
 627,4,125,dev_oof,0,0,0.0,RandomForest,no_length
 628,4,126,dev_oof,0,0,0.0,RandomForest,no_length
 629,4,127,dev_oof,0,0,0.06049343592588133,RandomForest,no_length
 630,4,128,dev_oof,0,0,0.023126394269220134,RandomForest,no_length
 631,4,129,dev_oof,0,0,0.00787566101562309,RandomForest,no_length
-632,4,130,dev_oof,0,0,0.16835774438121082,RandomForest,no_length
+632,4,130,dev_oof,0,0,0.1683577443812108,RandomForest,no_length
 633,4,131,dev_oof,0,0,0.021543350233976296,RandomForest,no_length
 634,4,132,dev_oof,0,0,0.05070975485632549,RandomForest,no_length
 635,4,133,dev_oof,0,0,0.01935828443854049,RandomForest,no_length
@@ -12641,7 +12641,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 860,11,139,dev_oof,2,0,0.09577721291522391,RandomForest,no_length
 861,11,140,dev_oof,2,0,0.0509550301575106,RandomForest,no_length
 862,11,141,dev_oof,2,0,0.09241811624405315,RandomForest,no_length
-863,11,142,dev_oof,2,0,0.046397150075991475,RandomForest,no_length
+863,11,142,dev_oof,2,0,0.04639715007599147,RandomForest,no_length
 864,11,146,dev_oof,2,0,0.03491819381297713,RandomForest,no_length
 865,11,147,dev_oof,2,0,0.19697946166500838,RandomForest,no_length
 866,11,148,dev_oof,2,0,0.13758965709930265,RandomForest,no_length
@@ -12749,11 +12749,11 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 968,17,60,dev_oof,1,0,0.06684870607346328,RandomForest,no_length
 969,17,61,dev_oof,1,0,0.0,RandomForest,no_length
 970,17,62,dev_oof,1,0,0.03885004853412607,RandomForest,no_length
-971,17,63,dev_oof,1,1,0.04835200717062121,RandomForest,no_length
+971,17,63,dev_oof,1,1,0.048352007170621214,RandomForest,no_length
 972,17,64,dev_oof,1,1,0.061604777529869356,RandomForest,no_length
 973,17,64,dev_oof,1,0,0.002,RandomForest,no_length
 974,17,65,dev_oof,1,0,0.004,RandomForest,no_length
-975,17,66,dev_oof,1,0,0.08839422800144206,RandomForest,no_length
+975,17,66,dev_oof,1,0,0.08839422800144205,RandomForest,no_length
 976,17,67,dev_oof,1,0,0.0,RandomForest,no_length
 977,17,68,dev_oof,1,0,0.0,RandomForest,no_length
 978,17,69,dev_oof,1,0,0.01344812585799065,RandomForest,no_length
@@ -12845,7 +12845,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1064,20,0,dev_oof,4,0,0.060936677591228866,RandomForest,no_length
 1065,20,1,dev_oof,4,0,0.08050118444949585,RandomForest,no_length
 1066,20,2,dev_oof,4,0,0.1508219465594683,RandomForest,no_length
-1067,20,3,dev_oof,4,0,0.08294884627099944,RandomForest,no_length
+1067,20,3,dev_oof,4,0,0.08294884627099945,RandomForest,no_length
 1068,20,4,dev_oof,4,0,0.002,RandomForest,no_length
 1069,20,5,dev_oof,4,0,0.01961151845952024,RandomForest,no_length
 1070,20,6,dev_oof,4,0,0.07852473567188534,RandomForest,no_length
@@ -12924,10 +12924,10 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1143,20,78,dev_oof,4,0,0.017399845712805718,RandomForest,no_length
 1144,20,79,dev_oof,4,0,0.0058275558757749065,RandomForest,no_length
 1145,20,80,dev_oof,4,0,0.003795400943396227,RandomForest,no_length
-1146,20,81,dev_oof,4,0,0.1587479936105254,RandomForest,no_length
+1146,20,81,dev_oof,4,0,0.15874799361052538,RandomForest,no_length
 1147,20,82,dev_oof,4,0,0.007870283853128737,RandomForest,no_length
 1148,20,83,dev_oof,4,0,0.007651906952564108,RandomForest,no_length
-1149,20,84,dev_oof,4,1,0.3413388434591212,RandomForest,no_length
+1149,20,84,dev_oof,4,1,0.34133884345912113,RandomForest,no_length
 1150,20,85,dev_oof,4,0,0.01955456065316273,RandomForest,no_length
 1151,20,86,dev_oof,4,0,0.07426924271893638,RandomForest,no_length
 1152,20,87,dev_oof,4,0,0.009819987104847947,RandomForest,no_length
@@ -13006,7 +13006,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1225,21,35,dev_oof,2,0,0.028948876186091044,RandomForest,no_length
 1226,21,36,dev_oof,2,0,0.023058034994706194,RandomForest,no_length
 1227,21,37,dev_oof,2,0,0.009771933725746676,RandomForest,no_length
-1228,21,38,dev_oof,2,0,0.038876495119075115,RandomForest,no_length
+1228,21,38,dev_oof,2,0,0.03887649511907511,RandomForest,no_length
 1229,21,39,dev_oof,2,0,0.0,RandomForest,no_length
 1230,21,40,dev_oof,2,0,0.003923137254901961,RandomForest,no_length
 1231,21,41,dev_oof,2,0,0.0,RandomForest,no_length
@@ -13101,7 +13101,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1320,21,131,dev_oof,2,0,0.02319653955271228,RandomForest,no_length
 1321,21,133,dev_oof,2,0,0.0076760567361465635,RandomForest,no_length
 1322,22,0,dev_oof,0,0,0.12276273610906467,RandomForest,no_length
-1323,22,1,dev_oof,0,0,0.11348560496450813,RandomForest,no_length
+1323,22,1,dev_oof,0,0,0.11348560496450812,RandomForest,no_length
 1324,22,2,dev_oof,0,0,0.16248927433790844,RandomForest,no_length
 1325,22,3,dev_oof,0,0,0.015508377663352295,RandomForest,no_length
 1326,22,4,dev_oof,0,0,0.011791757178573,RandomForest,no_length
@@ -13237,7 +13237,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1456,23,6,dev_oof,2,0,0.025627062401995193,RandomForest,no_length
 1457,23,7,dev_oof,2,0,0.04327175057610223,RandomForest,no_length
 1458,23,8,dev_oof,2,0,0.001961630695443645,RandomForest,no_length
-1459,23,9,dev_oof,2,0,0.14926774967827255,RandomForest,no_length
+1459,23,9,dev_oof,2,0,0.14926774967827253,RandomForest,no_length
 1460,23,10,dev_oof,2,0,0.05485800650349425,RandomForest,no_length
 1461,23,11,dev_oof,2,0,0.013744769241153374,RandomForest,no_length
 1462,23,12,dev_oof,2,0,0.00988180024636508,RandomForest,no_length
@@ -13301,7 +13301,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1520,23,70,dev_oof,2,0,0.0,RandomForest,no_length
 1521,23,71,dev_oof,2,0,0.025516518191238527,RandomForest,no_length
 1522,23,72,dev_oof,2,0,0.052685686085319705,RandomForest,no_length
-1523,23,73,dev_oof,2,1,0.47125266191115334,RandomForest,no_length
+1523,23,73,dev_oof,2,1,0.4712526619111533,RandomForest,no_length
 1524,23,74,dev_oof,2,0,0.04119948153676,RandomForest,no_length
 1525,23,75,dev_oof,2,1,0.20070977497625261,RandomForest,no_length
 1526,23,76,dev_oof,2,0,0.002,RandomForest,no_length
@@ -13334,7 +13334,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1553,23,102,dev_oof,2,0,0.015609524314521016,RandomForest,no_length
 1554,23,103,dev_oof,2,0,0.25447199069159093,RandomForest,no_length
 1555,23,104,dev_oof,2,1,0.026875399874926514,RandomForest,no_length
-1556,23,105,dev_oof,2,0,0.44623100681966754,RandomForest,no_length
+1556,23,105,dev_oof,2,0,0.4462310068196675,RandomForest,no_length
 1557,23,106,dev_oof,2,0,0.18308526975003125,RandomForest,no_length
 1558,23,107,dev_oof,2,0,0.062362780121458114,RandomForest,no_length
 1559,23,108,dev_oof,2,0,0.35741583199585925,RandomForest,no_length
@@ -13453,7 +13453,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1672,24,93,test,-1,0,0.0729791335910371,RandomForest,no_length
 1673,24,94,test,-1,0,0.03697573028581811,RandomForest,no_length
 1674,24,95,test,-1,0,0.013752274090669763,RandomForest,no_length
-1675,24,96,test,-1,0,0.04422738757397658,RandomForest,no_length
+1675,24,96,test,-1,0,0.04422738757397659,RandomForest,no_length
 1676,24,97,test,-1,0,0.029042524588252495,RandomForest,no_length
 1677,24,98,test,-1,0,0.001931122448979592,RandomForest,no_length
 1678,24,99,test,-1,0,0.04825242703054454,RandomForest,no_length
@@ -13482,7 +13482,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1701,24,124,test,-1,0,0.013517196556126976,RandomForest,no_length
 1702,24,125,test,-1,0,0.01756853018471714,RandomForest,no_length
 1703,24,126,test,-1,0,0.002,RandomForest,no_length
-1704,24,127,test,-1,0,0.01969908988536565,RandomForest,no_length
+1704,24,127,test,-1,0,0.019699089885365645,RandomForest,no_length
 1705,24,128,test,-1,0,0.005855867346938775,RandomForest,no_length
 1706,24,129,test,-1,0,0.011855867346938777,RandomForest,no_length
 1707,24,130,test,-1,0,0.04296216035414756,RandomForest,no_length
@@ -13496,7 +13496,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1715,25,125,test,-1,1,0.019429197150558335,RandomForest,no_length
 1716,26,0,test,-1,0,0.0720848021770696,RandomForest,no_length
 1717,26,1,test,-1,0,0.06408043674438148,RandomForest,no_length
-1718,26,2,test,-1,0,0.1658622650504248,RandomForest,no_length
+1718,26,2,test,-1,0,0.16586226505042484,RandomForest,no_length
 1719,26,3,test,-1,0,0.04620830351809844,RandomForest,no_length
 1720,26,4,test,-1,0,0.0,RandomForest,no_length
 1721,26,5,test,-1,0,0.007864795918367347,RandomForest,no_length
@@ -13634,7 +13634,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1853,27,4,test,-1,0,0.0038801020408163263,RandomForest,no_length
 1854,27,5,test,-1,0,0.007899908296651995,RandomForest,no_length
 1855,27,6,test,-1,0,0.05107396121488953,RandomForest,no_length
-1856,27,7,test,-1,1,0.09062645781746992,RandomForest,no_length
+1856,27,7,test,-1,1,0.0906264578174699,RandomForest,no_length
 1857,27,8,test,-1,0,0.003947704081632653,RandomForest,no_length
 1858,27,9,test,-1,0,0.18715552892968781,RandomForest,no_length
 1859,27,10,test,-1,0,0.11034254278422771,RandomForest,no_length
@@ -13688,7 +13688,7 @@ row_id,car_body,spot,split,fold,fault,score,model,feature_set
 1907,27,59,test,-1,0,0.027134704716555488,RandomForest,no_length
 1908,27,60,test,-1,1,0.4147710233685152,RandomForest,no_length
 1909,27,61,test,-1,0,0.011519513706280687,RandomForest,no_length
-1910,27,62,test,-1,0,0.1850183266316465,RandomForest,no_length
+1910,27,62,test,-1,0,0.18501832663164647,RandomForest,no_length
 1911,27,63,test,-1,1,0.024978535960604197,RandomForest,no_length
 1912,27,64,test,-1,0,0.04958842747318384,RandomForest,no_length
 1913,27,64,test,-1,0,0.005673016499964363,RandomForest,no_length

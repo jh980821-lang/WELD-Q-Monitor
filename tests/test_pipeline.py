@@ -111,6 +111,30 @@ def test_dataset_facts_and_split():
     assert d.meta.fault.sum() == 79  # 중복 제거 시 불량 샘플은 잃지 않음
 
 
+def test_download_raw_rejects_corrupted_file(tmp_path, monkeypatch):
+    """로컬 파일의 SHA256 이 고정 커밋 값과 다르면 재사용하지 않고 오류를 낸다 (네트워크 불필요)."""
+    from src import data_loader
+    monkeypatch.setattr(C, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(C, "RAW_FILES", ["labels.csv"])
+    (tmp_path / "labels.csv").write_text("Car Body,Welding Spot,Date,Fault\n0,0,2023-06-13,1\n")
+    with pytest.raises(ValueError, match="SHA256"):
+        data_loader.download_raw()
+
+
+@pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음")
+def test_raw_files_match_pinned_commit_and_split_has_no_shared_waveforms():
+    from src.data_loader import build_dataset, cross_split_duplicates, download_raw, sha256_of
+    assert all(sha256_of(C.RAW_DIR / f) == C.RAW_SHA256[f] for f in C.RAW_FILES)
+    assert set(download_raw().values()) == {"reused"}      # 있으면 다운로드하지 않음
+    d = build_dataset()
+    assert len(cross_split_duplicates(d)) == 0, "dev/test 양쪽에 같은 파형이 있으면 누출"
+    # 검사 함수가 실제로 누출을 잡아내는지: test 샘플 하나를 dev 로 복제해 넣는다
+    k = int(np.where(d.meta.split == "test")[0][0])
+    fake = WeldData(pd.concat([d.meta, d.meta.iloc[[k]].assign(split="dev")], ignore_index=True),
+                    {s: np.vstack([v, v[[k]]]) for s, v in d.signals.items()})
+    assert len(cross_split_duplicates(fake)) == 2
+
+
 @pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음")
 def test_cv_folds_have_disjoint_car_bodies():
     from sklearn.model_selection import StratifiedGroupKFold

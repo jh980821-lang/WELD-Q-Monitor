@@ -21,7 +21,8 @@ from sklearn.inspection import permutation_importance
 from sklearn.model_selection import StratifiedGroupKFold
 
 from . import config as C
-from .data_loader import build_dataset, download_raw
+from .data_loader import build_dataset, cross_split_duplicates, download_raw
+from .inspection import ProcessParams, recommend
 from .features import SpotReference, feature_matrix, static_features
 from .metrics import best_f1_threshold, bootstrap_ci, evaluate
 from .models import make_models
@@ -67,6 +68,9 @@ def run_oof(dev, st_dev, drop_length: bool):
 def main():
     download_raw()
     data = build_dataset()
+    leak = cross_split_duplicates(data)
+    if len(leak):
+        raise ValueError(f"dev/test 양쪽에 동일한 3채널 파형 {len(leak)}건 — 분할 누출")
     st = get_static(data)
     is_dev = (data.meta["split"] == "dev").to_numpy()
     dev, test = data.subset(is_dev), data.subset(~is_dev)
@@ -74,6 +78,7 @@ def main():
     biased_test = test.meta["spot"].isin(C.BIASED_SPOTS).to_numpy()
 
     rows_oof, rows_test, preds, fold_tables, importances = [], [], [], [], []
+    rows_r70 = []  # 동일 운영 조건 비교: OOF '검출률 ≥ 70%' 임계값을 모든 모델에 적용
     bundles = {}
     for fs_name, drop_len in FEATURE_SETS.items():
         print(f"\n### feature set: {fs_name}")
@@ -104,6 +109,14 @@ def main():
             e_nb = evaluate(test.y[~biased_test], s_test[~biased_test], thr)
             e_nb.update(model=name, feature_set=fs_name, subset="test_excl_biased_spots")
             rows_test.append(e_nb)
+            # 공정 비교: F1 최대 기준만 보면 기준값 모델은 판정을 거의 내지 않아(TP=FP=0) 불공정하므로,
+            # inspection.py 의 정책과 같은 방법(OOF 검출률 ≥ 70%, 재검사량 최소)으로 정한 임계값도 평가
+            thr70 = float(recommend(dev.y, oof[name], ProcessParams(), min_recall=0.7)["threshold"])
+            for subset, mask in (("test_all", np.ones(len(test.y), bool)), ("test_excl_biased_spots", ~biased_test)):
+                e70 = evaluate(test.y[mask], s_test[mask], thr70)
+                e70.update(model=name, feature_set=fs_name, subset=subset, policy="OOF recall>=0.7",
+                           oof_recall=evaluate(dev.y, oof[name], thr70)["recall"])
+                rows_r70.append(e70)
             print(f"{name:12s} OOF PR-AUC {e_oof['pr_auc']:.3f} F1 {e_oof['f1']:.3f} | "
                   f"TEST PR-AUC {e_t['pr_auc']:.3f} R {e_t['recall']:.2f} P {e_t['precision']:.2f} "
                   f"FAR {e_t['false_alarm_rate']:.3f} | excl.biased PR-AUC {e_nb['pr_auc']:.3f}")
@@ -136,6 +149,7 @@ def main():
     m_oof, m_test = pd.DataFrame(rows_oof), pd.DataFrame(rows_test)
     m_oof.to_csv(C.RESULT_DIR / "metrics_dev_oof.csv", index=False)
     m_test.to_csv(C.RESULT_DIR / "metrics_test.csv", index=False)
+    pd.DataFrame(rows_r70).to_csv(C.RESULT_DIR / "metrics_test_recall70.csv", index=False)
     pd.concat(preds).to_csv(C.RESULT_DIR / "predictions.csv", index=False)
     pd.concat(fold_tables).to_csv(C.RESULT_DIR / "cv_fold_scores.csv", index=False)
     pd.concat(importances).to_csv(C.RESULT_DIR / "feature_importance.csv", index=False)
@@ -150,7 +164,8 @@ def main():
         json.dump({"n_dev": int(len(dev.y)), "n_dev_fault": int(dev.y.sum()),
                    "n_test": int(len(test.y)), "n_test_fault": int(test.y.sum()),
                    "n_test_biased_spot_faults": int(test.y[biased_test].sum()),
-                   "cv": f"StratifiedGroupKFold({C.N_CV_FOLDS}) by car_body", "seed": C.SEED},
+                   "cv": f"StratifiedGroupKFold({C.N_CV_FOLDS}) by car_body", "seed": C.SEED,
+                   "dataset_commit": C.DATASET_COMMIT, "cross_split_identical_waveforms": int(len(leak))},
                   fp, ensure_ascii=False, indent=2)
     print("\nsaved results to", C.RESULT_DIR)
 
