@@ -8,6 +8,10 @@
 > ⚠️ 모니터링 화면은 공개 데이터를 **순차 재생**하는 방식이며 실제 설비와 연결된 실시간 데이터가 아닙니다.
 > 공정 조건(UT 검사시간, 택트, 비용비)은 **가상 시뮬레이션 조건**입니다.
 
+![WELD-Q Monitor 화면](docs/portfolio/img/app_monitor.png)
+
+📄 **[포트폴리오 PDF (6장)](docs/portfolio/WELD-Q_portfolio.pdf)** · [기술보고서](docs/01_technical_report.md)
+
 ---
 
 ## 1. 핵심 결과 (재현 가능, seed=42)
