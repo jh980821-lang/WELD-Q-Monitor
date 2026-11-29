@@ -127,7 +127,12 @@ def load_raw() -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
 
 
 def build_dataset(drop_exact_duplicates: bool = True, use_cache: bool = True) -> WeldData:
-    """정제된 데이터셋을 만든다. 결과는 data/processed/clean.npz 에 캐시."""
+    """정제된 데이터셋을 만든다. 결과는 data/processed/clean.npz 에 캐시.
+
+    캐시가 있어도 먼저 원본 CSV 4개의 SHA256 을 검증한다(정상 원본이면 네트워크 요청 없음).
+    원본이 바뀌었거나 손상되면 ValueError 로 중단해, 검증되지 않은 원본에서 만든 캐시로 판정하지 않게 한다.
+    """
+    download_raw()
     cache = C.PROC_DIR / "clean.npz"
     meta_cache = C.PROC_DIR / "clean_meta.csv"
     if use_cache and cache.exists() and meta_cache.exists():

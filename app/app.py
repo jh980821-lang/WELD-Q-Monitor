@@ -56,7 +56,13 @@ def load_csv(name: str) -> pd.DataFrame:
     return pd.read_csv(C.RESULT_DIR / name)
 
 
-eng = get_engine()
+# 앱 프로세스가 시작될 때 한 번(cache_resource) 원본 SHA256 을 검증한다. 위젯 조작 때마다 다시 읽지 않는다.
+try:
+    eng = get_engine()
+except ValueError as err:   # 원본 해시 불일치·다운로드 실패 → 판정 중단
+    st.title("WELD-Q Monitor")
+    st.error(f"원본 데이터 무결성 검증 실패로 판정을 중단합니다.\n\n{err}", icon="🛑")
+    st.stop()
 meta = eng.test.meta
 N = len(meta)
 

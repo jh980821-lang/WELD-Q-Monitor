@@ -27,6 +27,30 @@ def test_app_renders_without_exception():
 
 
 @pytest.mark.skipif(not HAS_MODEL, reason="학습된 모델 없음 (python -m src.train)")
+def test_app_stops_on_corrupted_raw_even_with_cache(tmp_path, monkeypatch):
+    """전처리 캐시가 있어도 원본 해시가 다르면 앱이 파일명을 표시하고 판정을 중단하는지 (네트워크 불필요)."""
+    import shutil
+    from src import config as C
+    from streamlit.testing.v1 import AppTest
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for f in C.RAW_FILES:
+        shutil.copy(C.RAW_DIR / f, raw / f)
+    (raw / "labels.csv").write_bytes((raw / "labels.csv").read_bytes() + b"\n")   # 1바이트 손상
+    assert (C.PROC_DIR / "clean.npz").exists()          # 캐시는 있는 상태
+    monkeypatch.setattr(C, "RAW_DIR", raw)
+    import streamlit as st
+    st.cache_resource.clear()      # 새 앱 프로세스 시작과 같은 상태 (같은 pytest 프로세스의 앞선 테스트 캐시 제거)
+    st.cache_data.clear()
+    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=240)
+    at.run()
+    assert not at.exception
+    assert any("labels.csv" in e.value and "SHA256" in e.value for e in at.error)
+    assert len(at.sidebar.slider) == 0                   # 판정 화면이 그려지지 않음
+    st.cache_resource.clear()      # 뒤 테스트가 손상 상태의 영향을 받지 않게
+
+
+@pytest.mark.skipif(not HAS_MODEL, reason="학습된 모델 없음 (python -m src.train)")
 def test_app_rule_default_and_feature_set_switch():
     """Rule 기본 임계값이 OOF 값 그대로(잘림 없이) 쓰이고, 특징 세트를 바꾸면 그 세트의 기준이 적용되는지."""
     from src.inference import WeldQEngine
