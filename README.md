@@ -79,3 +79,4 @@ docs/               기술보고서, 포트폴리오 요약, 면접 Q&A, 코드 
 - 논문: G. Ciravegna, F. Galante, D. Giordano, T. Cerquitelli, M. Mellia,
   "Fault Prediction in Resistance Spot Welding: A Comparison of Machine Learning Approaches," *Electronics* 13(18), 3693, 2024. doi:10.3390/electronics13183693
 - 이 저장소의 코드는 논문 코드를 복제하지 않고 독립적으로 작성했습니다 (차이점은 기술보고서 2장).
+- 코드 라이선스: [MIT](LICENSE). 데이터는 위 원저작자의 CC BY-NC 4.0을 따르며 이 저장소에 포함하지 않습니다.
