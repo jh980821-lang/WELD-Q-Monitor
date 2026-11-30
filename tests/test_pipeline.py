@@ -137,11 +137,25 @@ def test_download_failure_is_converted_only_at_network_boundary(tmp_path, monkey
     assert not isinstance(ei.value, RawIntegrityError)
     assert not list(tmp_path.glob("*.part"))
 
-    def bug(url, *a, **k):
+    # 스트림 도중 TLS 오류: 일부를 .part 에 쓴 뒤 실패해도 RawDownloadError 로 바뀌고 .part 는 지워진다
+    import ssl
+
+    def tls_drop(url, filename, *a, **k):
+        Path(filename).write_bytes(b"partial")
+        raise ssl.SSLError("모의 TLS 오류")
+    monkeypatch.setattr("urllib.request.urlretrieve", tls_drop)
+    with pytest.raises(RawDownloadError):
+        data_loader.download_raw()
+    assert not list(tmp_path.glob("*.part"))
+
+    # 무관한 예외는 그대로 전파하되, 쓰다 만 .part 는 남기지 않는다
+    def bug(url, filename, *a, **k):
+        Path(filename).write_bytes(b"partial")
         raise KeyError("unrelated")
     monkeypatch.setattr("urllib.request.urlretrieve", bug)
     with pytest.raises(KeyError):
         data_loader.download_raw()
+    assert not list(tmp_path.glob("*.part"))
 
 
 @pytest.mark.skipif(not HAS_DATA, reason="원본 데이터 없음")

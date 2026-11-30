@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
+import ssl
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -46,6 +48,22 @@ def sha256_of(path) -> str:
     return h.hexdigest()
 
 
+# 다운로드 경계에서만 RawDownloadError 로 바꾸는 예외 (KeyError 등 무관한 예외는 그대로 전파)
+#  - URLError(HTTPError·ContentTooShortError 포함), 타임아웃, 연결 끊김
+#  - http.client.HTTPException: chunked 전송이 종료 청크 전에 끊기면 IncompleteRead 가 난다
+#  - ssl.SSLError: 스트림 도중 TLS 오류 (OSError 하위지만 위 항목에는 포함되지 않음)
+_DOWNLOAD_ERRORS = (urllib.error.URLError, TimeoutError, ConnectionError,
+                    http.client.HTTPException, ssl.SSLError)
+
+
+def _download_reason(e: BaseException) -> str:
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code} {e.reason}"            # 상태 코드도 함께 표시 (예: HTTP 503 Service Unavailable)
+    if isinstance(e, urllib.error.URLError):
+        return str(e.reason)
+    return f"{type(e).__name__}: {e}"                 # 예: IncompleteRead: IncompleteRead(71 bytes read)
+
+
 def download_raw(force: bool = False) -> dict[str, str]:
     """원본 CSV 4개를 준비하고 SHA256 으로 무결성을 검증한다.
 
@@ -70,16 +88,17 @@ def download_raw(force: bool = False) -> dict[str, str]:
         tmp = dst.with_suffix(dst.suffix + ".part")
         url = C.RAW_BASE_URL + f
         print(f"downloading {f} (commit {C.DATASET_COMMIT[:7]}) ...")
-        try:   # 다운로드 경계: 네트워크 계열 오류만 RawDownloadError 로 바꾼다
-            urllib.request.urlretrieve(url, tmp)
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:   # HTTPError 는 URLError 의 하위
+        try:
+            try:   # 다운로드 경계: 네트워크·HTTP·TLS 계열 오류만 RawDownloadError 로 바꾼다
+                urllib.request.urlretrieve(url, tmp)
+            except _DOWNLOAD_ERRORS as e:
+                raise RawDownloadError(f, url, _download_reason(e)) from e
+            got = sha256_of(tmp)
+            if got != expected:
+                raise RawIntegrityError(f"{f}: 다운로드 파일 SHA256 불일치 ({got[:12]}…)")
+            tmp.replace(dst)
+        finally:   # replace 까지 끝나지 않은 모든 경로(무관한 예외 포함)에서 쓰다 만 .part 를 지운다
             tmp.unlink(missing_ok=True)
-            raise RawDownloadError(f, url, getattr(e, "reason", None) or str(e)) from e
-        got = sha256_of(tmp)
-        if got != expected:
-            tmp.unlink(missing_ok=True)
-            raise RawIntegrityError(f"{f}: 다운로드 파일 SHA256 불일치 ({got[:12]}…)")
-        tmp.replace(dst)
         status[f] = "downloaded"
     return status
 
