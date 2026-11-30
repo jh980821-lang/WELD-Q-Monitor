@@ -83,8 +83,8 @@ last = x.shape[1] - np.argmax(nz[:, ::-1], 1)  # 뒤집어서 처음 True가 나
 V' = aV + b (a>0)처럼 정규화해도 r은 변하지 않습니다. 그래서 정규화된 데이터에서도 의미가 유지됩니다.
 
 **`SpotReference`** — 골든 파형
-- `fit`: 위치(spot)별로 정상 샘플 파형의 **합계와 개수**를 저장합니다 (평균 = 합계/개수).
-- `reference(..., exclude=x)`: (합계 − x) / (개수 − 1) = **자기 자신을 뺀 평균 (LOO)**.
+- `fit`: 위치(spot)별로 정상 샘플 파형의 합계와 개수를 저장합니다 (평균 = 합계/개수).
+- `reference(..., exclude=x)`: (합계 − x) / (개수 − 1) = 자기 자신을 뺀 평균 (LOO).
 - `_deviation`: 현재 파형과 기준파형의 차이로 RMSE = √(mean((x−ref)²)), 최대편차 max|x−ref|, 상관계수를 계산합니다.
 - `transform`: 편차비 = RMSE / (그 위치 정상 샘플들의 RMSE 중앙값). 1이면 평소 수준, 3이면 평소의 3배로 벗어났다는 뜻입니다.
 
@@ -121,7 +121,7 @@ for tr, va in cv.split(X, y, groups=car_body):
 - **Stratified**: 각 fold의 불량 비율을 비슷하게 맞춥니다.
 - **OOF(Out-Of-Fold)**: 모든 dev 샘플이 '자신이 학습에 쓰이지 않은 모델'로 한 번씩 예측받습니다. 이 예측으로 임계값을 정합니다.
 
-이후 dev 전체로 다시 학습해서 test를 **한 번만** 예측합니다. `permutation_importance`는 특징 하나의 값을 무작위로 섞었을 때 PR-AUC가 얼마나 떨어지는지로 중요도를 잽니다.
+이후 dev 전체로 다시 학습해서 test를 한 번만 예측합니다. `permutation_importance`는 특징 하나의 값을 무작위로 섞었을 때 PR-AUC가 얼마나 떨어지는지로 중요도를 잽니다.
 
 ### 3.5 `src/metrics.py`
 
@@ -129,8 +129,8 @@ for tr, va in cv.split(X, y, groups=car_body):
 
 | | 정상 판정 | 불량 판정 |
 |---|---|---|
-| 실제 정상 | TN | **FP (오검출)** |
-| 실제 불량 | **FN (미검출 = 유출)** | TP |
+| 실제 정상 | TN | FP (오검출) |
+| 실제 불량 | FN (미검출 = 유출) | TP |
 
 - Precision = TP/(TP+FP): 불량이라고 판정한 것 중 실제 불량 비율
 - Recall(검출률) = TP/(TP+FN)

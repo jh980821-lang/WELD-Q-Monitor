@@ -63,16 +63,16 @@ try:
     eng = get_engine()
 except RawIntegrityError as err:      # 원본 해시 불일치
     st.title("WELD-Q Monitor")
-    st.error(f"원본 데이터 무결성 검증 실패로 판정을 중단합니다.\n\n{err}", icon="🛑")
+    st.error(f"원본 데이터 무결성 검증 실패로 판정을 중단합니다.\n\n{err}")
     st.stop()
 except RawDownloadError as err:       # 원본 없음 + 다운로드 실패 (오프라인 등)
     st.title("WELD-Q Monitor")
-    st.error(f"원본 데이터를 내려받지 못해 판정을 중단합니다.\n\n대상 파일: {err.filename}\n\n{err}", icon="📡")
+    st.error(f"원본 데이터를 내려받지 못해 판정을 중단합니다.\n\n대상 파일: {err.filename}\n\n{err}")
     st.stop()
 meta = eng.test.meta
 N = len(meta)
 
-# ───────────────────────── 사이드바 ─────────────────────────
+# 사이드바
 st.sidebar.title("⚡ WELD-Q Monitor")
 st.sidebar.caption("저항 점용접 AI 품질 판정 · 검사공정 시뮬레이터")
 fs = st.sidebar.radio("특징 세트", ["full", "no_length"],
@@ -105,20 +105,19 @@ pp = ProcessParams(
     fault_rate=st.sidebar.number_input("공정 불량률 가정 [%]", 0.01, 50.0, ProcessParams.fault_rate * 100, 0.1,
                                        help="1,000대 환산에 사용. 기본값 = 데이터셋 전체 불량률") / 100,
 )
-st.sidebar.warning("공정 조건은 실제 라인 값이 아닌 **가상 시뮬레이션 조건**입니다.", icon="⚠️")
+st.sidebar.warning("공정 조건은 실제 라인 값이 아닌 가상 시뮬레이션 조건입니다.")
 
 pred = (scores >= thr).astype(int)
 
-# ───────────────────────── 헤더 ─────────────────────────
+# 헤더
 st.title("WELD-Q Monitor")
-st.info("공개 데이터셋(Politecnico di Torino, 자동차 차체 저항 점용접)의 **시간순 홀드아웃 397점을 순차 재생**합니다. "
-        "실제 설비와 연결된 실시간 데이터가 아닙니다. 신호는 [0,1] 정규화 값으로 물리 단위(V, kA, kN)가 아닙니다.",
-        icon="ℹ️")
+st.info("공개 데이터셋(Politecnico di Torino, 자동차 차체 저항 점용접)의 시간순 홀드아웃 397점을 순서대로 재생합니다. "
+        "실제 설비와 연결된 실시간 데이터가 아닙니다. 신호는 [0,1] 정규화 값이라 물리 단위(V, kA, kN)가 아닙니다.")
 
 tab_mon, tab_perf, tab_sim, tab_eda, tab_exp = st.tabs(
-    ["📈 실시간 재생 모니터링", "🧪 모델 성능 비교", "🏭 검사 기준 · 생산성 시뮬레이션", "🔍 데이터 분석", "💾 결과 저장"])
+    ["모니터링 (순차 재생)", "모델 성능 비교", "검사 기준 · 생산성 시뮬레이션", "데이터 분석", "결과 저장"])
 
-# ───────────────────────── 1. 모니터링 ─────────────────────────
+# 1. 모니터링
 with tab_mon:
     if "pos" not in st.session_state:
         st.session_state.pos = 30
@@ -212,7 +211,7 @@ with tab_mon:
 
     monitor()
 
-# ───────────────────────── 2. 모델 성능 ─────────────────────────
+# 2. 모델 성능
 with tab_perf:
     mo, mt = load_csv("metrics_dev_oof.csv"), load_csv("metrics_test.csv")
     cols = ["model", "pr_auc", "recall", "precision", "f1", "false_alarm_rate", "miss_rate", "accuracy",
@@ -268,7 +267,7 @@ with tab_perf:
                           margin=dict(l=10))
         st.plotly_chart(fig, width="stretch")
 
-# ───────────────────────── 3. 생산성 시뮬레이션 ─────────────────────────
+# 3. 생산성 시뮬레이션
 with tab_sim:
     st.markdown("AI가 **불량 의심**으로 판정한 용접점만 초음파(UT) 재검사한다고 가정. "
                 "검출률·오검출률은 테스트셋 측정값이고, **차체 1,000대 환산**은 사이드바의 가정 공정 불량률로 계산합니다.")
@@ -313,7 +312,7 @@ with tab_sim:
                                       "test_inspectors_needed": "필요 검사원"}).round(3),
                  hide_index=True, width="stretch")
 
-# ───────────────────────── 4. 데이터 분석 ─────────────────────────
+# 4. 데이터 분석
 with tab_eda:
     dq = json.loads((C.RESULT_DIR / "data_quality.json").read_text(encoding="utf-8"))
     c = st.columns(5)
@@ -330,7 +329,7 @@ with tab_eda:
         st.image(str(C.FIG_DIR / f), caption=cap)
     st.dataframe(load_csv("feature_univariate.csv").round(3), hide_index=True, width="stretch")
 
-# ───────────────────────── 5. 저장 ─────────────────────────
+# 5. 저장
 with tab_exp:
     out = meta[["row_id", "date", "car_body", "spot", "fault"]].copy()
     out.insert(0, "seq", np.arange(1, N + 1))
@@ -346,7 +345,7 @@ with tab_exp:
     if upto:
         out = out.iloc[:st.session_state.pos]
     st.dataframe(out.tail(20), hide_index=True, width="stretch")
-    st.download_button("📄 CSV 저장", out.to_csv(index=False).encode("utf-8-sig"),
+    st.download_button("CSV 저장", out.to_csv(index=False).encode("utf-8-sig"),
                        file_name="weldq_inspection_log.csv", mime="text/csv")
     summary = pd.DataFrame([{k: v for k, v in simulate(out.fault.values, out.score.values, thr, pp).items()}]).T
     summary.columns = ["값"]
@@ -355,5 +354,5 @@ with tab_exp:
         out.to_excel(w, sheet_name="검사결과", index=False)
         summary.to_excel(w, sheet_name="요약")
         pd.DataFrame([vars(pp)]).T.rename(columns={0: "가상 공정조건"}).to_excel(w, sheet_name="공정조건")
-    st.download_button("📊 Excel 저장", buf.getvalue(), file_name="weldq_inspection_log.xlsx",
+    st.download_button("Excel 저장", buf.getvalue(), file_name="weldq_inspection_log.xlsx",
                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

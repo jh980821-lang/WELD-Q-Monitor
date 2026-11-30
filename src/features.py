@@ -34,14 +34,14 @@ def _seg_stats(s: np.ndarray, prefix: str) -> dict:
     core = slice(min(EDGE, len(s) - 2), max(len(s) - EDGE, min(EDGE, len(s) - 2) + 2))
     trend = np.polyfit(t[core], s[core], 1)[0] if len(s[core]) >= 2 else np.nan
     return {
-        f"{prefix}_mean": s.mean(),                         # 평균 레벨
-        f"{prefix}_rms": np.sqrt(np.mean(s ** 2)),          # 실효값 (열량 관련 크기 지표)
-        f"{prefix}_peak": s.max(),                          # 최대값
-        f"{prefix}_std": s.std(),                           # 변동성
-        f"{prefix}_rise": d[:EDGE].mean(),                  # 통전 초기 상승 기울기 [/step]
-        f"{prefix}_fall": d[-EDGE:].mean(),                 # 통전 말기 기울기 [/step]
-        f"{prefix}_trend": trend * 100,                     # 정상구간 선형 추세 [/100 step] (동저항 변화 경향)
-        f"{prefix}_tv": np.abs(d).sum() / len(s),           # 파형 변화량(Total Variation / 길이)
+        f"{prefix}_mean": s.mean(),
+        f"{prefix}_rms": np.sqrt(np.mean(s ** 2)),   # 열량과 관련된 크기 지표
+        f"{prefix}_peak": s.max(),
+        f"{prefix}_std": s.std(),
+        f"{prefix}_rise": d[:EDGE].mean(),           # 통전 초기 기울기 [/step]
+        f"{prefix}_fall": d[-EDGE:].mean(),          # 통전 말기 기울기 [/step]
+        f"{prefix}_trend": trend * 100,              # [/100 step], 동저항 변화 경향
+        f"{prefix}_tv": np.abs(d).sum() / len(s),    # total variation / 길이
     }
 
 

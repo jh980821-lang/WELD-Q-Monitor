@@ -48,20 +48,18 @@ def sha256_of(path) -> str:
     return h.hexdigest()
 
 
-# 다운로드 경계에서만 RawDownloadError 로 바꾸는 예외 (KeyError 등 무관한 예외는 그대로 전파)
-#  - URLError(HTTPError·ContentTooShortError 포함), 타임아웃, 연결 끊김
-#  - http.client.HTTPException: chunked 전송이 종료 청크 전에 끊기면 IncompleteRead 가 난다
-#  - ssl.SSLError: 스트림 도중 TLS 오류 (OSError 하위지만 위 항목에는 포함되지 않음)
+# 다운로드 실패로 보고 RawDownloadError 로 바꿀 예외. 그 외(KeyError 등)는 버그이므로 그대로 둔다.
+# HTTPException: chunked 전송이 중간에 끊기면 IncompleteRead 발생 / SSLError: 전송 중 TLS 오류
 _DOWNLOAD_ERRORS = (urllib.error.URLError, TimeoutError, ConnectionError,
                     http.client.HTTPException, ssl.SSLError)
 
 
 def _download_reason(e: BaseException) -> str:
     if isinstance(e, urllib.error.HTTPError):
-        return f"HTTP {e.code} {e.reason}"            # 상태 코드도 함께 표시 (예: HTTP 503 Service Unavailable)
+        return f"HTTP {e.code} {e.reason}"
     if isinstance(e, urllib.error.URLError):
         return str(e.reason)
-    return f"{type(e).__name__}: {e}"                 # 예: IncompleteRead: IncompleteRead(71 bytes read)
+    return f"{type(e).__name__}: {e}"
 
 
 def download_raw(force: bool = False) -> dict[str, str]:
@@ -89,7 +87,7 @@ def download_raw(force: bool = False) -> dict[str, str]:
         url = C.RAW_BASE_URL + f
         print(f"downloading {f} (commit {C.DATASET_COMMIT[:7]}) ...")
         try:
-            try:   # 다운로드 경계: 네트워크·HTTP·TLS 계열 오류만 RawDownloadError 로 바꾼다
+            try:
                 urllib.request.urlretrieve(url, tmp)
             except _DOWNLOAD_ERRORS as e:
                 raise RawDownloadError(f, url, _download_reason(e)) from e
@@ -97,7 +95,7 @@ def download_raw(force: bool = False) -> dict[str, str]:
             if got != expected:
                 raise RawIntegrityError(f"{f}: 다운로드 파일 SHA256 불일치 ({got[:12]}…)")
             tmp.replace(dst)
-        finally:   # replace 까지 끝나지 않은 모든 경로(무관한 예외 포함)에서 쓰다 만 .part 를 지운다
+        finally:   # 실패하면 받다 만 .part 파일을 남기지 않는다
             tmp.unlink(missing_ok=True)
         status[f] = "downloaded"
     return status
