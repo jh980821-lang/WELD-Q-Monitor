@@ -73,7 +73,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m src.train            # ② 특징 추출·학습·검증 (약 3~5분)
 .\.venv\Scripts\python.exe -m src.inspection       # ③ 검사 기준별 공정 시뮬레이션
 .\.venv\Scripts\python.exe -m src.report_figures   # ④ 분석 그래프 생성
-.\.venv\Scripts\python.exe -m pytest -q tests      # ⑤ 검증 테스트 (19개)
+.\.venv\Scripts\python.exe -m pytest -q tests      # ⑤ 검증 테스트 (21개)
 .\.venv\Scripts\python.exe -m streamlit run app/app.py --server.port 8510   # ⑥ WELD-Q Monitor → http://localhost:8510
 ```
 (8510 포트를 쓰는 이유: 이 PC에서는 8501 포트를 다른 프로그램이 쓰고 있어 화면이 섞일 수 있음)
